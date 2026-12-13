@@ -2,6 +2,8 @@
 
 Activités, jeux et groupes pensés pour les personnes d'environ 90 ans, et pour les animateurs qui les accompagnent.
 
+<p><img src="docs/captures/belleheure-desk-fr.jpg" width="62%" alt="Capture ordinateur"> <img src="docs/captures/belleheure-m2-fr.jpg" width="20%" alt="Capture téléphone"></p>
+
 **Démo :** https://belle-heure.vercel.app
 
 ## Ce que fait l'appli
