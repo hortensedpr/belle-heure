@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belle Heure</title>
+<meta name="description" content="Belle Heure : activités, jeux et groupes pensés pour les personnes de 90 ans environ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150f18);--ink:light-dark(#17111a,#f7f2f8);--mute:light-dark(#463c49,#d6cbd9);--p:light-dark(#4b1e4f,#3a1640);--onp:#fff;--sun:#ffcf3f;--red:light-dark(#b8260f,#ff8a6e);--soft:light-dark(#f5eff6,#231a27);--line:light-dark(#cbbccd,#54435a);--fs:21px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-c=fort]{--bg:#000;--ink:#fff;--mute:#fff;--p:#000;--onp:#ffe600;--sun:#ffe600;--red:#ff7b6b;--soft:#000;--line:#ffe600}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip;padding-bottom:6.5rem}
+h1,h2,h3{line-height:1.12;margin:0 0 .5rem}h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.2rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:3.1rem;border-radius:14px;border:3px solid var(--ink);background:var(--bg);padding:.4rem 1rem;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.big{background:var(--p);color:var(--onp);border-color:var(--p)}.sun{background:var(--sun);color:#17111a;border-color:#17111a}.warn{border-color:var(--red);color:var(--red)}
+[data-c=fort] button{border-color:#ffe600}[data-c=fort] .big{border-color:#ffe600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1rem}.muted{color:var(--mute)}.small{font-size:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.chip{display:inline-block;padding:.1rem .6rem;border-radius:99px;border:2px solid var(--line);font-size:.8rem;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-anim=off] *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--p);color:var(--onp);position:sticky;top:0;z-index:20;border-bottom:3px solid var(--sun)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding-block:.55rem}
+.brand b{font-size:1.35rem;display:block}.brand span{font-size:.85rem;opacity:.95}
+header button{background:transparent;color:var(--onp);border-color:var(--onp);min-height:2.9rem;padding:.2rem .8rem}
+header button.help{background:var(--red);border-color:#fff;color:#fff}
+[data-c=fort] header button.help{background:#000;color:#ff7b6b;border-color:#ff7b6b}
+header button[aria-pressed=true]{background:var(--sun);color:#17111a}
+</style>
+<header>
+ <div class="wrap">
+  <div class="brand"><b>Belle Heure</b><span id="clock">Aujourd'hui</span></div>
+  <div class="row" role="group" aria-label="Réglages rapides">
+   <button id="fsm" aria-label="Texte plus petit">A−</button>
+   <button id="fsp" aria-label="Texte plus grand">A+</button>
+   <button id="vox" aria-pressed="false">Lire à voix haute</button>
+   <button class="help" id="helpBtn">J'ai besoin d'aide</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<style>
+.hero{background:var(--p);color:var(--onp);padding:1.6rem 0 2.2rem}
+.hero h1{font-size:2.3rem}.hero p{font-size:1.15rem;max-width:40rem}
+.today{display:grid;gap:1rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:1.2rem}
+@media(max-width:760px){.today{grid-template-columns:minmax(0,1fr)}}
+.sug{background:var(--bg);color:var(--ink);border-radius:22px;padding:1.3rem;border:4px solid var(--sun);display:grid;gap:.8rem}
+.sug h2{font-size:1.8rem}.sug svg{width:100%;max-height:150px}
+.quick{display:grid;gap:.8rem}.quick button{min-height:4.4rem;font-size:1.2rem;text-align:start;display:flex;align-items:center;gap:.8rem;background:var(--sun);color:#17111a;border-color:#17111a}
+.quick button svg{width:2.4rem;height:2.4rem;flex:none}
+.sect{padding:1.6rem 0}
+.sess{display:grid;gap:.8rem}
+.sess article{border:3px solid var(--line);border-radius:18px;padding:1rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.sess time{font-size:1.5rem;font-weight:700;color:var(--p)}[data-c=fort] .sess time,:root[data-theme=dark] .sess time{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sess time{color:var(--sun)}}
+</style>
+<section data-v="accueil">
+ <div class="hero"><div class="wrap">
+  <h1 id="hello">Bonjour Madeleine</h1>
+  <p id="orient">Nous sommes samedi. Voici ce que je vous propose aujourd'hui.</p>
+  <div class="today">
+   <div class="sug" id="sug"></div>
+   <div class="quick">
+    <button data-go="jeux"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="3" fill="#fff" stroke="#17111a" stroke-width="3"/><rect x="17" y="5" width="18" height="26" rx="3" fill="#fff" stroke="#17111a" stroke-width="3"/><circle cx="26" cy="18" r="4" fill="#b8260f"/></svg>Jouer à un jeu</button>
+    <button data-filter="assis"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6v18h16v12M12 24v12M8 24h22" fill="none" stroke="#17111a" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="8" r="4" fill="#17111a"/></svg>Bouger un peu, assis</button>
+    <button data-go="groupes"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="5" fill="#17111a"/><circle cx="27" cy="14" r="5" fill="#17111a"/><path d="M4 34c0-7 4-11 9-11s9 4 9 11M18 34c0-7 4-11 9-11s9 4 9 11" fill="none" stroke="#17111a" stroke-width="3.5"/></svg>Retrouver mon groupe</button>
+    <button data-go="activites"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.6 10 10.4 1-8 7 2.5 11L20 27l-9.5 6 2.5-11-8-7 10.4-1z" fill="#17111a"/></svg>Toutes les activités</button>
+   </div>
+  </div>
+ </div></div>
+ <div class="wrap sect">
+  <h2>Avec les autres, aujourd'hui et demain</h2>
+  <p class="small muted">Séances d'exemple pour la démonstration.</p>
+  <div class="sess" id="sess"></div>
+ </div>
+</section>
+
+<!-- ACTIVITES -->
+<style>
+.filters{display:flex;gap:.6rem;overflow-x:auto;padding:.3rem .1rem 1rem}
+.filters button{flex:none}.filters button[aria-pressed=true]{background:var(--p);color:var(--onp);border-color:var(--p)}
+[data-c=fort] .filters button[aria-pressed=true]{background:#ffe600;color:#000}
+.card{border:3px solid var(--line);border-radius:20px;padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--bg)}
+.card .cat{font-size:.85rem;font-weight:700;color:var(--mute)}
+.card .note{background:var(--soft);border-radius:12px;padding:.5rem .7rem;font-size:.9rem}
+.card button{margin-top:auto}
+.off{opacity:.75;border-style:dashed}
+</style>
+<section data-v="activites" hidden>
+ <div class="wrap sect">
+  <h1>Les activités</h1>
+  <p class="muted">Elles sont rangées selon vos goûts et vos capacités. Celles qui pourraient être dangereuses pour vous sont mises à part.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer"></div>
+  <div class="grid" id="actList"></div>
+  <details style="margin-top:1.5rem"><summary class="muted" style="font-size:1rem;cursor:pointer;padding:.6rem 0">Activités mises à part pour votre sécurité</summary><div class="grid" id="actOff" style="margin-top:1rem"></div></details>
+ </div>
+</section>
+
+<!-- JEUX -->
+<style>
+.play{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.play button{min-height:9rem;font-size:1.35rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:start;padding:1.1rem;gap:.3rem;background:var(--p);color:var(--onp);border-color:var(--p)}
+.play button span{font-weight:400;font-size:.9rem}
+.gg{border-top:3px solid var(--line);padding:1rem 0;display:grid;gap:.4rem}
+.gg h3{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+</style>
+<section data-v="jeux" hidden>
+ <div class="wrap sect">
+  <h1>Les jeux</h1>
+  <p class="muted">Trois jeux à faire sur l'écran, chacun en trois niveaux : classique, connaisseur, expert. Pas de chronomètre.</p>
+  <div class="play">
+   <button data-game="paires">Les paires savantes<span>Mémoire et culture : peintres, écrivains, capitales, inventeurs.</span></button>
+   <button data-game="proverbes">Proverbes et expressions<span>Des proverbes rares à l'origine des expressions.</span></button>
+   <button data-game="loto">Le loto<span>L'écran tire et annonce les numéros pour toute la salle.</span></button>
+  </div>
+  <h2 style="margin-top:2rem">Jeux à faire autour d'une table</h2>
+  <p class="muted">Jeux de cartes, de lettres et de réflexion, avec une version adaptée quand la vue ou les mains fatiguent.</p>
+  <div class="filters" id="ggf" role="group" aria-label="Type de jeu"></div>
+  <div id="ggList"></div>
+ </div>
+</section>
+
+<!-- GROUPES -->
+<style>
+.grp{border:3px solid var(--line);border-radius:20px;padding:1.1rem;display:grid;gap:.7rem}
+.av{display:flex;flex-wrap:wrap;gap:.3rem}.av i{font-style:normal;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:2px solid var(--line);font-weight:700;font-size:.9rem}
+form.box{border:3px solid var(--p);border-radius:20px;padding:1.1rem;display:grid;gap:.8rem}
+[data-c=fort] form.box{border-color:#ffe600}
+label{font-weight:700;display:grid;gap:.3rem}
+input,select,textarea{min-height:3.1rem;border:3px solid var(--line);border-radius:12px;padding:.4rem .7rem;background:var(--bg);font-size:1rem}
+.two{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="groupes" hidden>
+ <div class="wrap sect">
+  <h1>Mes groupes</h1>
+  <p class="muted">Jouer et chanter ensemble, dans la même salle ou chacun chez soi.</p>
+  <div class="two">
+   <div style="display:grid;gap:1rem" id="grpList"></div>
+   <div style="display:grid;gap:1rem">
+    <form class="box" id="fGrp">
+     <h2>Créer un groupe</h2>
+     <label>Nom du groupe<input id="gN" required placeholder="Par exemple : Les amis du jeudi"></label>
+     <label>Activité<select id="gA"></select></label>
+     <div class="row"><label style="flex:1">Jour<select id="gD"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label><label style="flex:1">Heure<select id="gH"><option>10 h</option><option>11 h</option><option>14 h 30</option><option>15 h</option><option>16 h</option></select></label></div>
+     <label class="row" style="font-weight:400"><input type="checkbox" id="gR" style="width:1.8rem;min-height:1.8rem"> Possible aussi à distance, en vidéo</label>
+     <button class="big" type="submit">Créer le groupe</button>
+    </form>
+    <form class="box" id="fInv">
+     <h2>Inviter un proche</h2>
+     <label>Son prénom<input id="iN" required placeholder="Par exemple : Lucie"></label>
+     <label>Dans quel groupe<select id="iG"></select></label>
+     <button class="big" type="submit">Préparer l'invitation</button>
+     <div id="invOut" role="status"></div>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROFIL -->
+<style>
+.q{border-top:3px solid var(--line);padding:1.1rem 0;display:grid;gap:.6rem}
+.seg{display:flex;flex-wrap:wrap;gap:.6rem}
+.seg button[aria-pressed=true]{background:var(--p);color:var(--onp);border-color:var(--p)}
+.seg button[aria-pressed=true]::before{content:"✓ "}
+[data-c=fort] .seg button[aria-pressed=true]{background:#ffe600;color:#000}
+</style>
+<section data-v="profil" hidden>
+ <div class="wrap sect">
+  <h1>Mon profil</h1>
+  <p class="muted">Tout est enregistré tout de suite. On peut le remplir seul ou avec un proche. Le profil de Madeleine est un exemple.</p>
+  <div class="q"><label>Mon prénom<input id="pName"></label></div>
+  <div id="pForm"></div>
+  <div class="q">
+   <h2>Mon aidant de confiance</h2>
+   <p class="muted small">Personne prévenue si vous appuyez sur « J'ai besoin d'aide ».</p>
+   <div class="row"><label style="flex:1">Prénom et nom<input id="pCare" placeholder="À compléter"></label><label style="flex:1">Téléphone<input id="pTel" inputmode="tel" placeholder="À compléter"></label></div>
+  </div>
+  <div class="q"><button class="big" data-go="animateur">Ouvrir l'espace animateur et aidant</button></div>
+ </div>
+</section>
+
+<!-- ANIMATEUR -->
+<style>
+.band{background:var(--p);color:var(--onp);padding:1.6rem 0}
+.kpi{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));margin-top:1rem}
+.kpi div{border:3px solid var(--sun);border-radius:16px;padding:.8rem}.kpi b{font-size:2rem;display:block;line-height:1.1}.kpi span{font-size:.85rem}
+.bars{display:grid;gap:.55rem}.bars .r{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3rem;gap:.6rem;align-items:center;font-size:.9rem}
+.bars .t{background:var(--soft);border-radius:8px;height:1.6rem;overflow:hidden;border:2px solid var(--line)}.bars .t i{display:block;height:100%;background:var(--p)}
+[data-c=fort] .bars .t i{background:#ffe600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bars .t i{background:var(--sun)}}:root[data-theme=dark] .bars .t i{background:var(--sun)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:start;padding:.5rem;border-bottom:2px solid var(--line);vertical-align:top}
+pre{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:1rem;white-space:pre-wrap;font:.85rem/1.5 "Atkinson Hyperlegible",sans-serif;max-height:28rem;overflow:auto}
+.rule{border-left:6px solid var(--red);padding:.3rem 0 .3rem 1rem;margin:.6rem 0}
+.cols{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<section data-v="animateur" hidden>
+ <div class="band"><div class="wrap">
+  <h1>L'engagement monte quand l'activité se fait à plusieurs</h1>
+  <p>Semaine d'exemple d'un établissement de 24 résidents, complétée par les séances faites sur cet appareil.</p>
+  <div class="kpi" id="kpi"></div>
+ </div></div>
+ <div class="wrap sect">
+  <div class="cols">
+   <div><h2>Participations par type d'activité</h2><div class="bars" id="byCat"></div></div>
+   <div><h2>Humeur avant et après</h2><p class="muted small">Part des séances où la personne se dit « bien ».</p><div class="bars" id="mood"></div>
+   <h3 style="margin-top:1.2rem">Arrêts en cours de séance</h3><div class="bars" id="stops"></div></div>
+  </div>
+  <h2 style="margin-top:2rem">Dernières séances</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Activité</th><th>Mode</th><th>Humeur</th><th>Fin</th></tr></thead><tbody id="logT"></tbody></table></div>
+
+  <h2 style="margin-top:2.2rem">Format du rapport mensuel</h2>
+  <p class="muted">À remplir chaque mois par l'animateur. Les indicateurs sont définis pour être comparables d'un mois à l'autre.</p>
+  <div class="row" style="margin-bottom:.7rem"><button class="big" id="copyRep">Copier le modèle de rapport</button><span id="copyMsg" role="status" class="muted"></span></div>
+  <pre id="rep"></pre>
+
+  <div class="cols" style="margin-top:2rem">
+   <div>
+    <h2>Règles de sécurité de l'application</h2>
+    <div id="rules"></div>
+   </div>
+   <div>
+    <h2>Règles de conception pour 90 ans</h2>
+    <div id="design"></div>
+   </div>
+  </div>
+  <h2 style="margin-top:2rem">Sur quoi s'appuient les choix</h2>
+  <ul id="refs"></ul>
+ </div>
+</section>
+</main>
+
+<!-- NAV -->
+<style>
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:4px solid var(--p);z-index:20}
+[data-c=fort] nav{border-top-color:#ffe600}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;padding-block:.35rem}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:4.6rem;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.85rem;text-align:center;gap:.15rem}
+nav a svg{width:1.9rem;height:1.9rem}
+nav a[aria-current=page]{background:var(--p);color:var(--onp)}
+[data-c=fort] nav a[aria-current=page]{background:#ffe600;color:#000}
+</style>
+<nav aria-label="Navigation principale"><div class="wrap">
+ <a href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 4l12 11v13H19v-8h-6v8H4z" fill="currentColor"/></svg>Accueil</a>
+ <a href="#activites"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.7 8 8.3.9-6.2 5.6 1.8 8.5L16 21.6 8.4 26l1.8-8.5L4 11.9l8.3-.9z" fill="currentColor"/></svg>Activités</a>
+ <a href="#jeux"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="4" width="14" height="20" rx="2" fill="currentColor"/></svg>Jeux</a>
+ <a href="#groupes"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="4.5" fill="currentColor"/><circle cx="22" cy="11" r="4.5" fill="currentColor"/><path d="M2 28c0-6 3.5-9 8-9s8 3 8 9M14 28c0-6 3.5-9 8-9s8 3 8 9" fill="currentColor"/></svg>Groupes</a>
+ <a href="#profil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6" fill="currentColor"/><path d="M4 29c0-7 5-11 12-11s12 4 12 11z" fill="currentColor"/></svg>Mon profil</a>
+</div></nav>
+
+<!-- OVERLAY -->
+<style>
+#sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto}
+#sheet .top{position:sticky;top:0;background:var(--p);color:var(--onp);z-index:2}
+#sheet .top .wrap{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding-block:.6rem}
+#sheet .top button{background:var(--sun);color:#17111a;border-color:#17111a;font-size:1.1rem}
+#sheet .top b{font-size:1.2rem}
+#body{padding:1.3rem 0 3rem}
+.step{font-size:1.65rem;line-height:1.35;font-weight:700;max-width:38rem;margin:1rem 0 1.4rem}
+.safe{border:4px solid var(--red);border-radius:18px;padding:1rem 1.1rem;margin:1rem 0}
+.safe h3{color:var(--red)}
+.chk{display:flex;gap:.8rem;align-items:center;font-weight:400;min-height:3.2rem;border-bottom:2px solid var(--line)}
+.chk input{width:2rem;height:2rem;min-height:2rem;flex:none;accent-color:#4b1e4f}
+.faces{display:flex;flex-wrap:wrap;gap:.8rem}.faces button{min-height:7rem;min-width:7rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:1rem}
+.faces svg{width:3.6rem;height:3.6rem}.faces button[aria-pressed=true]{background:var(--sun);color:#17111a;border-width:5px}
+.prog{height:1rem;border-radius:9px;background:var(--soft);border:2px solid var(--line);overflow:hidden;max-width:38rem}.prog i{display:block;height:100%;background:var(--sun)}
+.mem{display:grid;gap:.8rem;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));max-width:46rem}
+@media(max-width:560px){.mem{--n:3!important}}
+.mem button{min-height:7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;font-size:.95rem;line-height:1.25;padding:.4rem;text-align:center;background:var(--p);border-color:var(--p);color:var(--onp);hyphens:auto;overflow-wrap:break-word}
+.mem button.up{background:#fff;color:#17111a;border-color:#17111a}.mem button.done{background:var(--sun);color:#17111a;border-color:#17111a}
+.opts{display:grid;gap:.8rem;max-width:38rem}.opts button{min-height:4.2rem;font-size:1.4rem;text-align:start}
+.ball{font-size:7rem;font-weight:700;line-height:1;width:12rem;height:12rem;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#17111a;border:6px solid #17111a}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.25rem;max-width:40rem}
+.board span{display:grid;place-items:center;aspect-ratio:1;border:2px solid var(--line);border-radius:6px;font-size:.8rem}.board span.on{background:var(--p);color:var(--onp);border-color:var(--p);font-weight:700}
+[data-c=fort] .board span.on{background:#ffe600;color:#000}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+ <div class="top"><div class="wrap"><b id="shT">Activité</b><button id="shX">Fermer ✕</button></div></div>
+ <div class="wrap" id="body"></div>
+</div>
+
+<script>
+{
+/* ---------- DONNÉES ---------- */
+const CATS={memoire:'Mémoire et mots',musique:'Musique et chant',mouvement:'Bouger en douceur',creation:'Créer de ses mains',jeux:'Jeux de société',souvenirs:'Souvenirs et conversation',culture:'Culture et débats',nature:'Nature et sens'};
+const INTER={musique:'La musique',jeux:'Les jeux',souvenirs:'Raconter ses souvenirs',memoire:'Les mots, les quiz',mouvement:'Bouger',creation:'Les travaux manuels',nature:'Les plantes, les odeurs',cuisine:'La cuisine',culture:'L\u2019actualité, les livres, les débats'};
+const GEN={vue:"Gros caractères, objets plus grands et contrastés ; tout est aussi lu à voix haute.",ouie:"Consignes affichées en très gros et montrées par un geste ; placez-vous près de l'animateur.",mains:"Version avec objets plus gros, ou un proche fait les gestes et vous décidez."};
+const A=[
+{id:'gym',t:'Gymnastique douce sur chaise',cat:'mouvement',dur:15,lvl:1,needs:['mains'],modes:['solo','groupe','distance'],tags:['mouvement'],d:"Réveiller les articulations sans jamais se lever.",
+ pre:["Je suis assis au fond d'une chaise stable, sans roulettes","Mes pieds touchent bien le sol","J'ai un verre d'eau à portée de main","Je n'ai ni douleur ni vertige en ce moment"],
+ s:["Asseyez-vous bien au fond de la chaise, le dos droit.","Respirez calmement. Inspirez par le nez, soufflez par la bouche. Trois fois.","Faites rouler doucement les épaules vers l'arrière, cinq fois.","Ouvrez et fermez les mains, dix fois, sans forcer.","Soulevez un genou, posez-le. Puis l'autre. Dix fois en tout.","Tendez une jambe devant vous, comptez jusqu'à trois, reposez-la. Puis l'autre.","Terminez par trois grandes respirations."],
+ safe:["Arrêtez tout de suite en cas de douleur dans la poitrine, de vertige ou de souffle court.","Ne retenez jamais votre respiration pendant l'effort.","Après une chute ou une opération récente, demandez d'abord l'accord du médecin ou du kiné."],
+ ad:{lit:"Au lit : seulement les épaules, les mains et les respirations.",fatigue:"Version courte : étapes 1, 2, 4 et 7."}},
+{id:'ballon',t:'Volley-ballon assis',cat:'mouvement',dur:20,lvl:1,needs:['vue'],modes:['groupe'],tags:['mouvement','jeux'],d:"Un ballon de baudruche circule dans le cercle : réflexes, coordination et esprit d'équipe. Le groupe tente de battre son record de passes.",
+ pre:["Tout le monde est assis en cercle, sur des chaises stables","Il n'y a rien par terre au milieu","Le ballon est un ballon de baudruche léger"],
+ s:["Installez-vous en cercle, à un bras de distance les uns des autres.","L'animateur lance doucement le ballon à quelqu'un.","Renvoyez-le avec la main, sans vous lever.","On compte ensemble les passes : jusqu'où ira le groupe ?","On s'arrête au bout de dix minutes, avant d'être fatigué."],
+ safe:["Restez assis : ne vous penchez jamais hors de la chaise pour rattraper le ballon.","Si le ballon tombe, c'est l'animateur qui le ramasse."],
+ ad:{vue:"Ballon de couleur vive, lancé en annonçant le prénom de la personne.",lit:"Non adapté au lit."}},
+{id:'marche',t:'Petite marche accompagnée',cat:'mouvement',dur:10,lvl:2,needs:['debout'],modes:['solo'],tags:['mouvement'],d:"Quelques pas dans le couloir, au bras d'un soignant ou avec son déambulateur.",
+ pre:["Un soignant ou un proche m'accompagne","J'ai mes chaussures fermées, pas de chaussons","J'ai mon déambulateur ou ma canne si j'en utilise"],
+ s:["Levez-vous lentement, en vous aidant des accoudoirs.","Restez debout quelques secondes avant de partir.","Marchez à votre rythme jusqu'à la première chaise du couloir.","Asseyez-vous et reprenez votre souffle.","Revenez de la même façon."],
+ safe:["Jamais seul : un accompagnant reste à côté de vous.","Arrêtez-vous et asseyez-vous dès que la tête tourne."],ad:{}},
+{id:'mots',t:"Les mots d'autrefois",cat:'memoire',dur:20,lvl:0,needs:['ouie'],modes:['groupe','distance'],tags:['memoire','souvenirs'],d:"Un mot ancien est lu, chacun raconte ce qu'il évoque : la lessiveuse, le bouilleur de cru, le certificat d'études.",
+ pre:["J'ai mes lunettes et mon appareil auditif si j'en porte"],
+ s:["L'animateur annonce un mot d'autrefois, par exemple : la lessiveuse.","Qui se souvient de ce que c'était ? On le décrit avec ses mots.","Chacun peut raconter un souvenir lié à ce mot.","On passe au mot suivant. Il n'y a pas de mauvaise réponse."],
+ safe:["Si un souvenir rend triste, on a le droit de passer son tour."],ad:{}},
+{id:'proverbes',t:'Proverbes et expressions',cat:'memoire',dur:15,lvl:0,needs:['vue'],modes:['solo','groupe','distance'],tags:['memoire','jeux','culture'],d:"Trois niveaux, jusqu'à l'origine des expressions : d'où vient « payer en monnaie de singe » ?",game:'proverbes',pre:[],s:[],safe:[],ad:{}},
+{id:'paires',t:'Les paires savantes',cat:'memoire',dur:15,lvl:0,needs:['vue','mains'],modes:['solo'],tags:['memoire','jeux','culture'],d:"Mémoire et culture générale : associer peintres et tableaux, pays et capitales, inventeurs et inventions.",game:'paires',pre:[],s:[],safe:[],ad:{}},
+{id:'loto',t:'Le loto de la salle',cat:'jeux',dur:30,lvl:0,needs:['ouie'],modes:['groupe'],tags:['jeux'],d:"L'écran tire et annonce les numéros ; chacun coche son grand carton.",game:'loto',pre:[],s:[],safe:[],ad:{}},
+{id:'chorale',t:"Chorale des chansons d'antan",cat:'musique',dur:30,lvl:0,needs:['ouie'],modes:['groupe','distance'],tags:['musique','souvenirs'],d:"On chante ensemble les airs que tout le monde connaît, avec le carnet de chants du groupe.",
+ pre:["J'ai un verre d'eau","Le carnet de chants en gros caractères est distribué"],
+ s:["On s'échauffe la voix : on fredonne bouche fermée.","L'animateur propose une chanson du carnet.","On chante ensemble. Ceux qui ne veulent pas chanter peuvent taper doucement le rythme.","Après la chanson, chacun peut dire ce qu'elle lui rappelle.","On termine par la chanson préférée du groupe."],
+ safe:["Buvez un peu d'eau entre les chansons."],ad:{ouie:"Paroles projetées en très gros et rythme marqué avec la main."}},
+{id:'blind',t:'Devinez l’air',cat:'musique',dur:20,lvl:0,needs:['ouie'],modes:['groupe','distance'],tags:['musique','jeux'],d:"Quelques notes d'un air connu : qui trouve le titre ou le chanteur ?",
+ pre:["Le volume est réglé pour que chacun entende bien"],
+ s:["L'animateur fait écouter le début d'un air.","Ceux qui reconnaissent lèvent la main.","On donne le titre ou le nom du chanteur.","On réécoute ensemble et on raconte où l'on était à cette époque."],
+ safe:["Pas de volume trop fort, pour les appareils auditifs."],ad:{ouie:"Le titre est ensuite écrit en très gros pour tout le monde."}},
+{id:'boite',t:'La boîte à souvenirs',cat:'souvenirs',dur:30,lvl:0,needs:[],modes:['groupe','distance'],tags:['souvenirs'],d:"Chacun apporte une photo ou un objet et raconte son histoire.",
+ pre:["J'ai choisi une photo ou un objet"],
+ s:["Montrez votre photo ou votre objet au groupe.","Racontez : où, quand, avec qui ?","Les autres peuvent poser une question.","On passe à la personne suivante."],
+ safe:["Chacun parle seulement s'il en a envie.","L'animateur veille aux souvenirs douloureux et sait changer de sujet."],ad:{vue:"Photos agrandies sur la tablette ou la télévision."}},
+{id:'recettes',t:'Ma vie en recettes',cat:'souvenirs',dur:30,lvl:0,needs:[],modes:['groupe','distance'],tags:['cuisine','souvenirs'],d:"Raconter la recette de son enfance ; l'animateur la note pour le carnet de recettes du groupe.",
+ pre:[],s:["Choisissez un plat de votre enfance.","Racontez qui le préparait et pour quelle occasion.","Donnez les ingrédients, l'animateur écrit.","Le carnet de recettes est imprimé et offert aux familles."],
+ safe:["Pas de dégustation sans vérifier les régimes et la texture des aliments avec l'équipe soignante."],ad:{}},
+{id:'peinture',t:'Peinture à grosse brosse',cat:'creation',dur:30,lvl:0,needs:['mains','vue'],modes:['solo','groupe'],tags:['creation'],d:"Grands papiers, gros pinceaux, couleurs vives : on peint un paysage de saison.",
+ pre:["Le tablier est mis","La table est à bonne hauteur"],
+ s:["Choisissez deux ou trois couleurs.","Peignez le ciel en larges bandes.","Ajoutez le sol, puis un arbre ou une maison.","Signez votre tableau. On l'affiche dans le salon."],
+ safe:["Peintures non toxiques uniquement."],ad:{mains:"Éponges et tampons à la place du pinceau, plus faciles à tenir."}},
+{id:'tricot',t:'Tricot et pliage à gros points',cat:'creation',dur:20,lvl:0,needs:['mains'],modes:['solo','groupe'],tags:['creation'],d:"Grosses aiguilles et laine épaisse, ou pliage de serviettes pour la table du dimanche.",
+ pre:[],s:["Prenez la laine épaisse et les grosses aiguilles.","Faites quelques rangs à votre rythme.","Ou pliez les serviettes en éventail pour le repas de dimanche."],
+ safe:["Aiguilles à bouts ronds. On range tout en fin de séance."],ad:{mains:"Pliage de grandes serviettes en tissu, sans aiguilles."}},
+{id:'jardin',t:'Le jardin sur la table',cat:'nature',dur:20,lvl:0,needs:['mains'],modes:['solo','groupe'],tags:['nature'],d:"Semer du basilic ou du persil dans une jardinière posée à hauteur de table.",
+ pre:["La jardinière est sur la table, pas par terre"],
+ s:["Touchez la terre : est-elle sèche ou humide ?","Faites un petit trou avec le doigt.","Déposez trois graines et recouvrez.","Arrosez un peu avec le petit arrosoir.","Notez le jour : on regardera pousser ensemble."],
+ safe:["Lavez-vous les mains après."],ad:{mains:"Gros godets déjà remplis, graines dans une cuillère."}},
+{id:'odeurs',t:'Devinez les odeurs',cat:'nature',dur:15,lvl:0,needs:[],modes:['groupe'],tags:['nature','memoire'],d:"Lavande, café, cannelle, orange : on sent les petits pots et on devine.",
+ pre:[],s:["L'animateur passe un petit pot fermé par un tissu.","Sentez doucement.","Dites ce que c'est, ou ce que ça vous rappelle.","On découvre la réponse ensemble."],
+ safe:["Pas d'odeurs fortes ou piquantes (vinaigre, poivre) pour ne pas gêner la respiration."],ad:{}},
+{id:'presse',t:'La revue de presse',cat:'culture',dur:30,lvl:0,needs:['ouie'],modes:['groupe','distance'],tags:['culture'],d:"Chacun présente un article de la semaine, puis le groupe en débat. L'animateur arbitre les temps de parole.",
+ pre:["J'ai mon journal, ou l'article est affiché en grand"],
+ s:["Chaque participant présente son article en deux minutes : de quoi s'agit-il ?","Le groupe pose ses questions.","On choisit un sujet pour le débat du jour.","Tour de table : chacun donne son avis, sans être interrompu.","Pour finir : qu'est-ce qui a changé depuis que vous aviez trente ans sur ce sujet ?"],
+ safe:["Chacun peut garder ses opinions pour lui. L'animateur recadre si le ton monte."],ad:{vue:"Articles agrandis ou lus à voix haute par l'animateur.",ouie:"Micro qui circule et résumé écrit au tableau."}},
+{id:'lecture',t:'Le club de lecture',cat:'culture',dur:45,lvl:0,needs:['vue'],modes:['groupe','distance'],tags:['culture'],d:"Un livre par mois, lu chacun de son côté, discuté ensemble : personnages, style, ce qu'on en retient.",
+ pre:[],s:["Chacun dit en une phrase s'il a aimé le livre, et pourquoi.","On discute d'un passage choisi par l'animateur, lu à voix haute.","Question du jour : qu'auriez-vous fait à la place du personnage ?","On vote pour le livre du mois prochain."],
+ safe:[],ad:{vue:"Livre audio ou édition en gros caractères, prêtés par la médiathèque."}},
+{id:'transmettre',t:'Transmettre un savoir-faire',cat:'culture',dur:30,lvl:0,needs:[],modes:['groupe','distance'],tags:['culture','souvenirs','cuisine'],d:"Votre métier, une technique, un tour de main : vous l'expliquez à des collégiens ou à vos petits-enfants, et c'est enregistré.",
+ pre:["La personne qui enregistre est prête"],s:["Présentez le savoir-faire : d'où vous le tenez, à quoi il sert.","Expliquez les étapes, comme à un apprenti.","Les jeunes posent leurs questions.","Ajoutez le conseil que personne ne trouve dans les livres.","L'enregistrement est remis à la famille et à l'école."],
+ safe:["Rien n'est enregistré ni diffusé sans votre accord."],ad:{}},
+{id:'appel',t:'Raconte-moi ton enfance',cat:'souvenirs',dur:20,lvl:0,needs:['ouie'],modes:['distance'],tags:['souvenirs'],d:"Appel vidéo avec un petit-enfant, guidé par des questions qui s'affichent à l'écran.",
+ pre:["Un proche m'aide à lancer l'appel"],
+ s:["Bonjour ! Prenez des nouvelles l'un de l'autre.","Question : à quoi jouais-tu quand tu étais enfant ?","Question : comment s'appelait ton école ?","Question : quel a été ton premier métier ?","Dites-vous au revoir et choisissez la date du prochain appel."],
+ safe:["Si la connexion coupe, ce n'est pas grave : le proche rappelle."],ad:{ouie:"Sous-titres activés et casque bien réglé."}}
+];
+const GG=[
+{n:'Loto à gros chiffres',k:'Société',p:'4 à 20',m:'Cartons A4, jetons de 3 cm',r:"L'écran annonce les numéros, on pose un jeton. Une ligne complète, on crie « Quine ! ».",a:"Un voisin aide à chercher le numéro ; les cartons n'ont que 9 nombres."},
+{n:'Dominos à gros points',k:'Société',p:'2 à 4',m:'Dominos géants en bois',r:"On pose un domino qui a le même nombre de points qu'un bout de la chaîne.",a:"Points en relief pour jouer au toucher."},
+{n:'Petits chevaux à gros pions',k:'Société',p:'2 à 4 équipes',m:'Plateau géant, dé en mousse',r:"On lance le dé, on avance son cheval ; le premier rentré à l'écurie gagne.",a:"On joue en équipes de deux : un lance, l'autre avance."},
+{n:'La bataille avec les petits-enfants',k:'Cartes',p:'2',m:'Cartes géantes',r:"Le jeu le plus simple à partager avec les tout-petits, en visite ou en vidéo.",a:"Cartes à gros index, posées sur un support incliné."},
+{n:'Les 7 familles',k:'Cartes',p:'3 à 5',m:'Jeu de 7 familles illustré',r:"On demande à un joueur une carte qui manque à sa famille ; la première famille complète gagne.",a:"Les cartes restent face visible sur un présentoir : on joue de mémoire sans les tenir."},
+{n:'La belote avec aide-mémoire',k:'Cartes',p:'4',m:'Cartes géantes, fiche de la valeur des cartes',r:"Pour les habitués : la partie habituelle, avec la fiche des points posée sur la table.",a:"Le score est compté par l'animateur."},
+{n:'Le bridge',k:'Cartes',p:'4',m:'Cartes à gros index, boîtes d\u2019enchères',r:"Partie libre ou tournoi en duplicate une fois par mois, pour les joueurs confirmés.",a:"Enchères posées sur la table plutôt qu'annoncées, pour ceux qui entendent mal."},
+{n:'Le tarot',k:'Cartes',p:'3 à 5',m:'Jeu de tarot à gros index',r:"Les règles habituelles, avec un tableau de points tenu par l'animateur.",a:"Porte-cartes pour les mains raides."},
+{n:'Le Scrabble',k:'Lettres',p:'2 à 4',m:'Plateau à lettres en relief',r:"En duplicate : tout le monde joue le même tirage, on compare les meilleurs mots.",a:"Chevalet incliné et lettres agrandies."},
+{n:'Échecs et dames',k:'Réflexion',p:'2',m:'Grand échiquier, pièces lestées',r:"Parties entre résidents, ou contre un collégien du quartier.",a:"Problèmes d'échecs à résoudre seul, en 2 ou 3 coups."},
+{n:'Le petit bac à voix haute',k:'Mémoire',p:'3 à 12',m:'Aucun',r:"Une lettre, une catégorie (prénom, fleur, ville) : on répond à voix haute, sans rien écrire.",a:"Catégories faciles d'abord ; on peut répondre à deux."},
+{n:"Les métiers d'autrefois",k:'Mémoire',p:'3 à 12',m:'Fiches indices',r:"L'animateur lit des indices (« je ferrais les chevaux ») : qui trouve le métier ?",a:"Une image s'ajoute après deux indices."},
+{n:'Le sac à toucher',k:'Mémoire',p:'2 à 10',m:'Sac en tissu, objets du quotidien',r:"On met la main dans le sac et on devine l'objet au toucher : un dé à coudre, une pince à linge…",a:"Idéal quand la vue baisse."},
+{n:'La chaîne de mots',k:'Mémoire',p:'3 à 12',m:'Aucun',r:"Chacun dit un mot qui commence par la dernière syllabe du précédent : chapeau, poteau, tôle…",a:"On peut aussi enchaîner par thème : le jardin, la cuisine."},
+{n:'Bowling assis',k:'Mouvement',p:'2 à 8',m:'Quilles et balle en mousse',r:"Assis, on fait rouler la balle vers les quilles posées à deux mètres.",a:"Une rampe inclinée pour ceux qui ne peuvent pas lancer."}
+];
+const NIV=['Classique','Connaisseur','Expert'];
+/* Proverbes et expressions : [question, bonne réponse, 4 choix] par niveau */
+const PROV=[
+[["Il ne faut pas mettre la charrue avant les…","bœufs",["bœufs","chevaux","champs","sillons"]],["Chat échaudé craint l'eau…","froide",["froide","chaude","claire","du puits"]],["Qui sème le vent récolte la…","tempête",["tempête","pluie","moisson","grêle"]],["Tout vient à point à qui sait…","attendre",["attendre","compter","se taire","travailler"]],["Pierre qui roule n'amasse pas…","mousse",["mousse","d'argent","de poussière","de fortune"]],["Les petits ruisseaux font les grandes…","rivières",["rivières","mers","fontaines","cascades"]],["L'habit ne fait pas le…","moine",["moine","roi","tailleur","notaire"]],["En avril, ne te découvre pas d'un…","fil",["fil","pas","bouton","cheveu"]],["Il faut battre le fer pendant qu'il est…","chaud",["chaud","rouge","temps","neuf"]],["Une hirondelle ne fait pas le…","printemps",["printemps","nid","beau temps","voyage"]],["La nuit, tous les chats sont…","gris",["gris","noirs","sortis","aux aguets"]],["Quand le vin est tiré, il faut le…","boire",["boire","servir","partager","garder"]]],
+[["Ce n'est pas à un vieux singe qu'on apprend à faire des…","grimaces",["grimaces","tours","singeries","pirouettes"]],["Les cordonniers sont toujours les plus mal…","chaussés",["chaussés","payés","logés","servis"]],["Noël au balcon, Pâques au…","tison",["tison","coin du feu","jardin","lit"]],["Faute de grives, on mange des…","merles",["merles","moineaux","alouettes","pigeons"]],["Ventre affamé n'a point d'…","oreilles",["oreilles","amis","honneur","patience"]],["Qui trop embrasse mal…","étreint",["étreint","finit","dort","choisit"]],["Abondance de biens ne…","nuit pas",["nuit pas","dure pas","suffit pas","se partage pas"]],["Le mieux est l'ennemi du…","bien",["bien","bon","beau","juste"]],["Comparaison n'est pas…","raison",["raison","vérité","justice","sagesse"]],["Tel est pris qui croyait…","prendre",["prendre","tromper","gagner","savoir"]],["Il n'est pire sourd que celui qui ne veut pas…","entendre",["entendre","écouter","comprendre","répondre"]],["À l'impossible nul n'est…","tenu",["tenu","obligé","condamné","appelé"]]],
+[["« Payer en monnaie de singe » vient d'une vieille règle de péage à Paris. Laquelle ?","Les montreurs de singes payaient en faisant faire un tour à l'animal",["Les montreurs de singes payaient en faisant faire un tour à l'animal","On payait avec des pièces frappées d'un singe","Les marchands d'épices payaient en noix de coco","Les comédiens payaient en grimaces au roi"]],["« Être sur la sellette » : qu'était la sellette ?","Le petit siège bas de l'accusé qu'on interrogeait",["Le petit siège bas de l'accusé qu'on interrogeait","Une selle de cheval mal fixée","Le tabouret du barbier","Le banc des écoliers punis"]],["« Avoir maille à partir avec quelqu'un » : que veut dire « partir » ici ?","Partager",["Partager","S'en aller","Commencer","Perdre"]],["« Fier comme Artaban » : qui était Artaban ?","Un héros de roman du XVIIᵉ siècle",["Un héros de roman du XVIIᵉ siècle","Un général de Napoléon","Un roi d'Arménie du Moyen Âge","Un acteur de la Comédie-Française"]],["« Faire long feu », au sens d'origine, c'est :","Une charge qui brûle trop lentement et rate le tir",["Une charge qui brûle trop lentement et rate le tir","Un feu de cheminée qui dure toute la nuit","Une fête qui se prolonge","Un canon qui tire très loin"]],["« Tenir le haut du pavé » : pourquoi le « haut » ?","Le long des murs, on évitait le ruisseau du milieu de la rue",["Le long des murs, on évitait le ruisseau du milieu de la rue","Les riches habitaient en haut des collines","Les nobles marchaient sur des pavés surélevés","Le haut de la rue était réservé aux carrosses"]],["« Ménager la chèvre et le chou » vient d'une énigme. Laquelle ?","Un passeur doit traverser une rivière avec un loup, une chèvre et un chou",["Un passeur doit traverser une rivière avec un loup, une chèvre et un chou","Un fermier doit nourrir sa chèvre en hiver","Un cuisinier prépare deux plats en même temps","Un berger garde un potager"]],["« Battre la campagne » veut dire aujourd'hui :","Divaguer, perdre le fil de ses idées",["Divaguer, perdre le fil de ses idées","Partir en vacances à la ferme","Faire campagne pour une élection","Marcher très longtemps"]],["« Faire chou blanc » vient d'un jeu. Lequel ?","Les quilles : un coup qui n'en abat aucune",["Les quilles : un coup qui n'en abat aucune","La belote : une main sans atout","Les échecs : une partie nulle","La pétanque : une boule perdue"]],["« Prendre la poudre d'escampette » veut dire :","S'enfuir rapidement",["S'enfuir rapidement","Se maquiller avant de sortir","Faire exploser une mine","Prendre un remède contre la fièvre"]],["« Tirer le diable par la queue » veut dire :","Avoir du mal à joindre les deux bouts",["Avoir du mal à joindre les deux bouts","Prendre de grands risques","Faire une bêtise","Tenter le sort"]],["« Être Gros-Jean comme devant » veut dire :","Se retrouver déçu, sans ce qu'on espérait",["Se retrouver déçu, sans ce qu'on espérait","Avoir pris du poids","Être le premier de la file","Rester fidèle à soi-même"]]]];
+/* Paires savantes : thème -> [carte A, carte B] */
+const PAIRS={
+ 'Pays et capitales':[["Australie","Canberra"],["Canada","Ottawa"],["Turquie","Ankara"],["Brésil","Brasília"],["Suisse","Berne"],["Maroc","Rabat"],["Nouvelle-Zélande","Wellington"],["Pologne","Varsovie"]],
+ 'Écrivains et romans':[["Zola","Germinal"],["Flaubert","Madame Bovary"],["Camus","L'Étranger"],["Pagnol","La Gloire de mon père"],["Saint-Exupéry","Vol de nuit"],["Maupassant","Bel-Ami"],["Stendhal","Le Rouge et le Noir"],["Colette","Sido"]],
+ 'Peintres et tableaux':[["Monet","Impression, soleil levant"],["Millet","L'Angélus"],["Delacroix","La Liberté guidant le peuple"],["Géricault","Le Radeau de la Méduse"],["Manet","Le Déjeuner sur l'herbe"],["Renoir","Bal du moulin de la Galette"],["Seurat","Un dimanche à la Grande Jatte"],["David","Le Sacre de Napoléon"]],
+ 'Compositeurs et œuvres':[["Ravel","Boléro"],["Bizet","Carmen"],["Debussy","Clair de lune"],["Saint-Saëns","Le Carnaval des animaux"],["Berlioz","Symphonie fantastique"],["Offenbach","Orphée aux Enfers"],["Gounod","Faust"],["Satie","Gymnopédies"]],
+ 'Inventeurs et inventions':[["Louis Braille","Écriture en relief"],["Frères Lumière","Cinématographe"],["Nicolas Appert","Conserve"],["Laennec","Stéthoscope"],["Thimonnier","Machine à coudre"],["Clément Ader","L'Éole, aéroplane de 1890"],["Niépce","Première photographie"],["Marie Curie","Polonium et radium"]]};
+const FACE=m=>`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="${['#ff8a6e','#ffd43b','#69db7c'][m]}" stroke="#17111a" stroke-width="3"/><circle cx="21" cy="24" r="3.5" fill="#17111a"/><circle cx="39" cy="24" r="3.5" fill="#17111a"/><path d="${['M18 44q12-10 24 0','M19 41h22','M18 38q12 12 24 0'][m]}" stroke="#17111a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+const MOODS=['Pas bien','Moyen','Bien'];
+const SAMPLE_LOG=[["09/12","Chorale des chansons d'antan","Groupe",1,2,"Terminée"],["09/12","Gymnastique douce sur chaise","Groupe",1,2,"Terminée"],["10/12","Raconte-moi ton enfance","À distance",0,2,"Terminée"],["10/12","Les paires savantes","Seul",1,1,"Terminée"],["11/12","Volley-ballon assis","Groupe",2,2,"Arrêtée : fatigue"],["11/12","Les mots d'autrefois","Groupe",1,2,"Terminée"]];
+
+/* ---------- ÉTAT ---------- */
+const DEF={p:{name:'Madeleine',inter:['musique','souvenirs','jeux'],vue:'diff',ouie:'ok',mains:'ok',mob:'assis',dur:20,moment:'apres-midi',niv:1,fs:1,c:false,voice:false,anim:true,care:'',tel:''},groups:[{n:'Les chanteurs du mardi',a:'chorale',d:'mardi',h:'15 h',r:true,m:['Madeleine','Jean','Odette','Paul','Lucie (petite-fille)']},{n:'Club des cartes',a:'loto',d:'jeudi',h:'14 h 30',r:false,m:['Madeleine','Germaine','René','Simone']},{n:'La famille Durand',a:'appel',d:'dimanche',h:'11 h',r:true,m:['Madeleine','Thomas','Lucie','Hugo']}],log:[]};
+let S;try{S=JSON.parse(localStorage.getItem('belleheure'))}catch(e){}
+if(!S||!S.p)S=JSON.parse(JSON.stringify(DEF));if(S.p.niv==null)S.p.niv=1;
+const save=()=>{try{localStorage.setItem('belleheure',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>A.find(a=>a.id===id);
+
+/* ---------- VOIX ---------- */
+function speak(t){if(!S.p.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- AFFICHAGE ---------- */
+function applyDisplay(){const r=document.documentElement;r.style.setProperty('--fs',[18,21,25][S.p.fs]+'px');if(S.p.c)r.dataset.c='fort';else delete r.dataset.c;r.dataset.anim=S.p.anim?'on':'off';$('vox').setAttribute('aria-pressed',S.p.voice)}
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function tick(){const d=new Date(),j=JOURS[d.getDay()];$('clock').textContent=`${j[0].toUpperCase()+j.slice(1)} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()} — ${d.getHours()} h ${String(d.getMinutes()).padStart(2,'0')}`;const h=d.getHours();$('hello').textContent=(h>=18?'Bonsoir ':'Bonjour ')+S.p.name;$('orient').textContent=`Nous sommes ${j} ${d.getDate()} ${MOIS[d.getMonth()]}, ${h<12?'le matin':h<18?"l'après-midi":'le soir'}. Voici ce que je vous propose.`}
+
+/* ---------- ADAPTATION AU PROFIL ---------- */
+function fit(a){const p=S.p,notes=[];
+ if(a.needs.includes('debout')&&p.mob!=='debout')return{ok:false,why:"Demande de se tenir debout : proposée seulement à ceux qui marchent avec aide."};
+ if(p.mob==='lit'&&a.lvl>=1&&!a.ad.lit)return{ok:false,why:"Pas adaptée à une personne alitée."};
+ if(p.mob==='lit'&&a.ad.lit&&a.ad.lit.startsWith('Non'))return{ok:false,why:a.ad.lit};
+ let sc=a.tags.filter(t=>p.inter.includes(t)).length*3;
+ for(const k of['vue','ouie','mains'])if(a.needs.includes(k)&&p[k]==='diff'){notes.push(a.ad[k]||GEN[k]);sc-=1}
+ if(p.mob==='lit'&&a.ad.lit)notes.push(a.ad.lit);
+ if(a.dur>p.dur){notes.push(a.ad.fatigue||`Version courte : on s'arrête au bout de ${p.dur} minutes.`);sc-=1}
+ return{ok:true,sc,notes}}
+const modeTxt={solo:'Seul',groupe:'En groupe',distance:'À distance'};
+function chips(a){return `<span class="chip">${Math.min(a.dur,S.p.dur)} min</span> <span class="chip">${a.lvl===2?'Debout, accompagné':a.lvl===1?'Assis, un peu actif':'Assis, au calme'}</span> `+a.modes.map(m=>`<span class="chip">${modeTxt[m]}</span>`).join(' ')}
+
+/* ---------- ACCUEIL ---------- */
+function renderHome(){const ok=A.map(a=>({a,f:fit(a)})).filter(x=>x.f.ok).sort((x,y)=>y.f.sc-x.f.sc);const top=ok[new Date().getDate()%Math.min(3,ok.length)].a;
+ $('sug').innerHTML=`<span class="chip">L'activité du moment</span><h2>${esc(top.t)}</h2><p>${esc(top.d)}</p><div>${chips(top)}</div><div class="row"><button class="big" data-act="${top.id}" style="font-size:1.2rem;min-height:3.8rem">Commencer</button><button data-say="${esc(top.t+'. '+top.d)}">Écouter</button></div>`;
+ const t=new Date().getDay(),order=g=>(JOURS.indexOf(g.d)-t+7)%7;
+ $('sess').innerHTML=[...S.groups].sort((a,b)=>order(a)-order(b)).slice(0,3).map((g,i)=>`<article><div><time>${order(g)===0?"Aujourd'hui":order(g)===1?'Demain':g.d[0].toUpperCase()+g.d.slice(1)} · ${esc(g.h)}</time><div style="font-size:1.15rem;font-weight:700">${esc(g.n)}</div><div class="muted">${esc((byId(g.a)||{}).t||'')} · ${g.m.length} participants${g.r?' · aussi en vidéo':''}</div></div><button class="big" data-join="${S.groups.indexOf(g)}">Rejoindre</button></article>`).join('')}
+
+/* ---------- ACTIVITÉS ---------- */
+let filt='tout';
+const FILTS=[['tout','Toutes'],['groupe','En groupe'],['solo','Seul'],['distance','À distance'],['assis','Sans me lever'],...Object.entries(CATS)];
+function renderActs(){$('filters').innerHTML=FILTS.map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${n}</button>`).join('');
+ const list=A.map(a=>({a,f:fit(a)}));const pass=({a})=>filt==='tout'||a.modes.includes(filt)||a.cat===filt||(filt==='assis'&&a.lvl<2);
+ const ok=list.filter(x=>x.f.ok&&pass(x)).sort((x,y)=>y.f.sc-x.f.sc);
+ $('actList').innerHTML=ok.map(({a,f})=>`<article class="card"><span class="cat">${CATS[a.cat]}${f.sc>=3?' · Pour vous':''}</span><h3>${esc(a.t)}</h3><p style="margin:0">${esc(a.d)}</p><div>${chips(a)}</div>${f.notes.map(n=>`<div class="note"><b>Adapté pour vous :</b> ${esc(n)}</div>`).join('')}<button class="big" data-act="${a.id}">${a.game?'Jouer':'Voir et commencer'}</button></article>`).join('')||'<p>Aucune activité dans ce choix. Essayez « Toutes ».</p>';
+ $('actOff').innerHTML=list.filter(x=>!x.f.ok).map(({a,f})=>`<article class="card off"><h3>${esc(a.t)}</h3><div class="note">${esc(f.why)}</div><p class="small muted" style="margin:0">Un soignant peut la proposer s'il le juge possible.</p></article>`).join('')||'<p class="muted">Aucune : toutes les activités vous conviennent.</p>'}
+
+/* ---------- FICHE + DÉROULÉ ---------- */
+const sheet=$('sheet'),body=$('body');let lastFocus;
+function open(title,html){lastFocus=document.activeElement;$('shT').textContent=title;body.innerHTML=html;sheet.hidden=false;document.body.style.overflow='hidden';sheet.scrollTop=0;$('shX').focus()}
+function close(){sheet.hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}clearInterval(lotoT);if(lastFocus)lastFocus.focus();renderAll()}
+let run=null;
+function openAct(id){const a=byId(id);if(a.game)return games[a.game]();const f=fit(a);
+ if(!f.ok)return open(a.t,`<div class="safe"><h3>Activité mise à part pour votre sécurité</h3><p>${esc(f.why)}</p></div><button class="big" data-go="activites">Voir d'autres activités</button>`);
+ const need=a.pre.length>0;
+ open(a.t,`<span class="cat chip">${CATS[a.cat]}</span><h1 style="margin-top:.6rem">${esc(a.t)}</h1><p style="font-size:1.15rem">${esc(a.d)}</p><div>${chips(a)}</div>
+ ${f.notes.map(n=>`<p class="note" style="background:var(--soft);padding:.7rem;border-radius:12px"><b>Adapté pour vous :</b> ${esc(n)}</p>`).join('')}
+ ${a.safe.length?`<div class="safe"><h3>Pour votre sécurité</h3><ul>${a.safe.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}
+ ${need?`<h2>Avant de commencer</h2><p class="muted small">Cochez chaque ligne. Le bouton « Commencer » s'active ensuite.</p><div id="pre">${a.pre.map((p,i)=>`<label class="chk"><input type="checkbox" data-pre> ${esc(p)}</label>`).join('')}</div>`:''}
+ <h2 style="margin-top:1.2rem">Comment je me sens avant ?</h2><div class="faces" id="m0">${[0,1,2].map(m=>`<button data-m0="${m}" aria-pressed="false">${FACE(m)}${MOODS[m]}</button>`).join('')}</div>
+ <div class="row" style="margin-top:1.4rem"><button class="big" id="go" style="font-size:1.3rem;min-height:4rem" ${need?'disabled':''}>Commencer</button><button data-say="${esc(a.t+'. '+a.d+'. '+a.safe.join(' '))}">Écouter la présentation</button></div>
+ ${a.modes.includes('groupe')||a.modes.includes('distance')?`<p class="muted">Envie de la faire à plusieurs ? <a href="#groupes" data-close>Proposer à un groupe</a></p>`:''}`);
+ run={a,i:0,m0:null,grp:false};speak(a.t+'. '+a.d)}
+function step(){const{a,i}=run,n=a.s.length;
+ body.innerHTML=`<p class="muted" style="font-size:1.1rem">Étape ${i+1} sur ${n}</p><div class="prog"><i style="width:${(i+1)/n*100}%"></i></div><p class="step" aria-live="polite">${esc(a.s[i])}</p>
+ <div class="row"><button ${i?'':'disabled'} id="prev">◀ Précédente</button><button id="sayS">Écouter</button><button class="big" id="next" style="font-size:1.25rem;min-height:4rem">${i<n-1?'Étape suivante ▶':"J'ai terminé"}</button></div>
+ <div style="margin-top:2.5rem"><button class="warn" id="stop">Je veux m'arrêter</button></div>
+ ${a.lvl>=1?`<p class="muted small" style="margin-top:1rem">Rappel : à la moindre douleur, vertige ou gêne pour respirer, on s'arrête.</p>`:''}`;speak(a.s[i])}
+function stopAsk(){body.innerHTML=`<h1>Pas de souci, on s'arrête.</h1><p style="font-size:1.15rem">Pourquoi ? Cela aide l'animateur à mieux choisir.</p><div class="opts">${['Je suis fatigué','J’ai mal ou je me sens mal','Je n’ai plus envie','C’est trop difficile'].map((r,k)=>`<button data-stop="${k}">${r}</button>`).join('')}</div>`;speak("Pas de souci, on s'arrête.")}
+function stopDo(k){const r=['fatigue','douleur ou malaise','plus envie','trop difficile'][k];log(false,'Arrêtée : '+r);
+ if(k===1){body.innerHTML=`<div class="safe"><h1 style="color:var(--red)">Restez assis et prévenez quelqu'un.</h1><p style="font-size:1.2rem">Respirez calmement. Appuyez sur le bouton ci-dessous pour appeler votre aidant${S.p.care?' ('+esc(S.p.care)+')':''}.</p><p style="font-size:1.2rem"><b>Douleur dans la poitrine, malaise, difficulté à parler :</b> appelez le <b>15</b> (SAMU) ou le <b>112</b>.</p></div><button class="big" id="callHelp">Appeler mon aidant</button> <button id="shX2">Fermer</button>`;speak("Restez assis et prévenez quelqu'un. En cas de douleur dans la poitrine ou de malaise, appelez le 15.")}
+ else {body.innerHTML=`<h1>C'est noté.</h1><p style="font-size:1.15rem">La prochaine fois, l'application vous proposera une version plus courte ou un niveau différent.</p><button class="big" id="shX2">Revenir</button>`}}
+function endAsk(){body.innerHTML=`<h1>Séance terminée.</h1><h2 style="margin-top:1rem">Comment vous sentez-vous maintenant ?</h2><div class="faces">${[0,1,2].map(m=>`<button data-m1="${m}">${FACE(m)}${MOODS[m]}</button>`).join('')}</div>`;speak("Séance terminée. Comment vous sentez-vous maintenant ?")}
+function log(done,fin,m1=null,name,mode){S.log.unshift({d:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}),t:name||run.a.t,c:run?run.a.cat:'jeux',mode:mode||(run&&run.grp?'Groupe':'Seul'),m0:run?run.m0:null,m1,fin});S.log=S.log.slice(0,60);save()}
+
+/* ---------- JEUX ---------- */
+let lotoT;
+const games={
+ paires(){run={a:byId('paires'),m0:null};let lv=S.p.niv??1,th=Object.keys(PAIRS)[0];
+  const go=()=>{const n=[4,6,8][lv];const pick=[...PAIRS[th]].sort(()=>Math.random()-.5).slice(0,n);
+   const cards=pick.flatMap((p,k)=>[{k,t:p[0],a:1},{k,t:p[1]}]).sort(()=>Math.random()-.5);let up=[],found=0,tries=0;const shown=new Set();
+   const render=(msg='')=>{body.innerHTML=`<h1>Les paires savantes</h1><p style="font-size:1.1rem">Retournez les cartes deux par deux et associez chaque nom en gras à sa réponse en italique. Thème : ${esc(th.toLowerCase())}.</p>
+   <div class="row" style="margin-bottom:.6rem">${Object.keys(PAIRS).map(k=>`<button data-th="${esc(k)}" aria-pressed="${k===th}" ${k===th?'class="big"':''}>${esc(k)}</button>`).join('')}</div>
+   <div class="row" style="margin-bottom:1rem">${NIV.map((l,k)=>`<button data-lv="${k}" ${k===lv?'class="big"':''}>${l} · ${[4,6,8][k]} paires</button>`).join('')}</div>
+   <div class="mem">${cards.map((c,i)=>{const st=shown.has(i)?'done':up.includes(i)?'up':'';return `<button data-c="${i}" class="${st}" aria-label="${st?esc(c.t):'Carte cachée'}">${st?`<span${c.a?' style="font-weight:700"':' style="font-weight:400;font-style:italic"'}>${esc(c.t)}</span>`:'<span style="font-size:2rem">?</span>'}</button>`}).join('')}</div>
+   <p id="memMsg" role="status" style="font-size:1.2rem;font-weight:700;margin-top:1rem">${msg}</p>`};
+   render();
+   body.onclick=e=>{const t=e.target.closest('[data-th],[data-lv],[data-again]');if(t){if(t.dataset.th)th=t.dataset.th;if(t.dataset.lv)lv=+t.dataset.lv;return go()}
+    const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;if(shown.has(i)||up.includes(i)||up.length===2)return;up.push(i);render();speak(cards[i].t);
+    if(up.length===2){tries++;const[x,y]=up;if(cards[x].k===cards[y].k&&x!==y){shown.add(x);shown.add(y);up=[];found++;
+      if(found===n){render(`Grille terminée en ${tries} essais (le minimum possible est ${n}).`);log(true,'Terminée',2,'Les paires savantes','Seul');body.insertAdjacentHTML('beforeend',`<div class="row"><button class="big" data-again="1">Nouvelle grille</button>${lv<2?`<button data-lv="${lv+1}">Passer au niveau ${NIV[lv+1]}</button>`:''}</div>`)}
+      else render(`${cards[x].a?cards[x].t:cards[y].t} — ${cards[x].a?cards[y].t:cards[x].t}.`)}
+     else setTimeout(()=>{up=[];render()},1800)}}};
+  open('Les paires savantes','');go()},
+ proverbes(){run={a:byId('proverbes'),m0:null};let lv=S.p.niv??1,list,i,good;
+  const start=()=>{list=[...PROV[lv]].sort(()=>Math.random()-.5).slice(0,8);i=0;good=0;q()};
+  const q=()=>{const[d,ans,o]=list[i];const opts=[...o].sort(()=>Math.random()-.5);body.innerHTML=`<div class="row" style="margin-bottom:1rem">${NIV.map((l,k)=>`<button data-lv="${k}" ${k===lv?'class="big"':''}>${l}</button>`).join('')}</div><p class="muted" style="font-size:1.05rem">${lv<2?'Proverbe':'Expression'} ${i+1} sur ${list.length} · niveau ${NIV[lv]}</p><div class="prog"><i style="width:${(i+1)/list.length*100}%"></i></div><p class="step">${esc(d)}</p><div class="opts">${opts.map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p id="pm" role="status" style="font-size:1.2rem;font-weight:700"></p><button data-say="${esc(d)}">Écouter</button>`;speak(d)};
+  open('Proverbes et expressions','');start();
+  body.onclick=e=>{const l=e.target.closest('[data-lv]');if(l){lv=+l.dataset.lv;return start()}
+   const b=e.target.closest('[data-w]');if(b&&!b.disabled){const ans=list[i][1],ok=b.dataset.w===ans;body.querySelectorAll('[data-w]').forEach(x=>{x.disabled=true;if(x.dataset.w===ans){x.className='sun'}});if(ok)good++;const full=lv<2?list[i][0].replace('…',' '+ans):ans;$('pm').textContent=ok?'Juste.':`Réponse : ${ans}.`;speak((ok?'Juste. ':'Réponse : ')+full);
+    body.insertAdjacentHTML('beforeend',`<div style="margin-top:1rem"><button class="big" id="pn" style="min-height:4rem;font-size:1.25rem">${i<list.length-1?'Question suivante ▶':'Voir le résultat'}</button></div>`);return}
+   if(e.target.id==='pn'){i++;if(i<list.length)q();else{log(true,'Terminée',2,'Proverbes et expressions','Seul');body.innerHTML=`<h1>${good} sur ${list.length} au niveau ${NIV[lv]}.</h1><p style="font-size:1.15rem">${good>=6&&lv<2?`Le niveau ${NIV[lv+1]} vous attend.`:'Ces questions se jouent aussi en équipes : l’animateur lit, les tables répondent.'}</p><div class="row"><button class="big" id="again">Nouvelle série</button>${good>=6&&lv<2?`<button data-lv="${lv+1}">Niveau ${NIV[lv+1]}</button>`:''}</div>`;speak(`${good} sur ${list.length}.`)}}
+   if(e.target.id==='again')start()}},
+ loto(){run={a:byId('loto'),m0:null,grp:true};let out=[],auto=false;clearInterval(lotoT);
+  const draw=()=>{if(out.length===90)return;let k;do{k=1+Math.floor(Math.random()*90)}while(out.includes(k));out.push(k);render();say(String(k).length===2?`Le ${k}. ${String(k)[0]}, ${String(k)[1]}.`:`Le ${k}.`)};
+  const render=()=>{const last=out[out.length-1];body.innerHTML=`<h1>Le loto de la salle</h1><p class="muted">Pour l'animateur : tournez l'écran vers la salle. Chaque numéro est annoncé à voix haute, lentement, puis chiffre par chiffre.</p><div class="row" style="gap:1.6rem;align-items:center;margin:1rem 0"><div class="ball" aria-live="assertive">${last||'?'}</div><div style="display:grid;gap:.8rem"><button class="big" id="ld" style="font-size:1.4rem;min-height:4.4rem">Tirer un numéro</button><button id="la" aria-pressed="${auto}">${auto?'Arrêter le tirage auto':'Tirage auto toutes les 20 s'}</button><button id="lr" data-say="${last?'Le '+last:''}">Répéter le numéro</button><button class="warn" id="lz">Nouvelle partie</button></div></div><p style="font-size:1.1rem">${out.length} numéro${out.length>1?'s':''} sorti${out.length>1?'s':''}. Les derniers : <b>${out.slice(-5).reverse().join(' · ')||'—'}</b></p><div class="board">${Array.from({length:90},(_,i)=>`<span class="${out.includes(i+1)?'on':''}">${i+1}</span>`).join('')}</div>`};
+  open('Le loto','');render();
+  body.onclick=e=>{const id=e.target.id;if(id==='ld')draw();if(id==='la'){auto=!auto;clearInterval(lotoT);if(auto){draw();lotoT=setInterval(draw,20000)}else render()}if(id==='lz'){if(out.length)log(true,'Terminée',2,'Le loto de la salle','Groupe');out=[];auto=false;clearInterval(lotoT);render()}}}
+};
+
+/* ---------- JEUX DE TABLE ---------- */
+let gf='Tous';
+function renderGG(){const ks=['Tous',...new Set(GG.map(g=>g.k))];$('ggf').innerHTML=ks.map(k=>`<button data-gf="${k}" aria-pressed="${gf===k}">${k}</button>`).join('');
+ $('ggList').innerHTML=GG.filter(g=>gf==='Tous'||g.k===gf).map(g=>`<article class="gg"><h3>${esc(g.n)} <span class="chip">${g.k}</span> <span class="chip">${g.p} joueurs</span></h3><p style="margin:0"><b>La règle :</b> ${esc(g.r)}</p><p style="margin:0"><b>Matériel :</b> ${esc(g.m)}</p><p style="margin:0" class="muted"><b>Version adaptée :</b> ${esc(g.a)}</p></article>`).join('')}
+
+/* ---------- GROUPES ---------- */
+function renderGroups(){$('grpList').innerHTML=S.groups.map((g,i)=>`<article class="grp"><h2>${esc(g.n)}</h2><p style="margin:0;font-size:1.1rem">${esc((byId(g.a)||{}).t||'')} · chaque ${esc(g.d)} à ${esc(g.h)}</p><div class="av">${g.m.map(m=>`<i title="${esc(m)}">${esc(m.slice(0,2))}</i>`).join('')}</div><p class="muted small" style="margin:0">${g.m.map(esc).join(', ')}</p><div class="row"><button class="big" data-join="${i}">Rejoindre la séance</button>${g.r?'<span class="chip">Aussi en vidéo</span>':''}</div></article>`).join('');
+ const opts=A.filter(a=>a.modes.includes('groupe')||a.modes.includes('distance')).map(a=>`<option value="${a.id}">${esc(a.t)}</option>`).join('');$('gA').innerHTML=opts;$('iG').innerHTML=S.groups.map((g,i)=>`<option value="${i}">${esc(g.n)}</option>`).join('')}
+function join(i){const g=S.groups[i],a=byId(g.a);
+ open(g.n,`<h1>${esc(g.n)}</h1><p style="font-size:1.15rem">${esc(a.t)} · ${esc(g.d)} à ${esc(g.h)}</p>
+ <div class="safe" style="border-color:var(--sun)"><h3 style="color:inherit">Salle d'attente${g.r?' vidéo':''}</h3><p>${g.r?"Les participants à distance apparaîtront ici. Dans ce prototype, l'appel vidéo n'est pas encore branché : il sera relié au service de visio choisi par l'établissement.":"Ce groupe se retrouve dans la salle d'animation."}</p><div class="av">${g.m.map(m=>`<i>${esc(m.slice(0,2))}</i>`).join('')}</div></div>
+ <h2>Envoyer un petit signe au groupe</h2><div class="row">${['Je serai là !','Je pense à vous','J’arrive en retard','Pas cette fois'].map(t=>`<button data-sign="${esc(t)}">${t}</button>`).join('')}</div><p id="signOut" role="status" style="font-size:1.15rem;font-weight:700"></p>
+ <div class="row" style="margin-top:1.2rem"><button class="big" data-gact="${a.id}" style="font-size:1.2rem;min-height:4rem">Lancer l'activité ensemble</button></div>`)}
+
+/* ---------- PROFIL ---------- */
+const QS=[['inter','Ce que j’aime',Object.entries(INTER),true],['vue','Ma vue',[['ok','Je vois bien avec mes lunettes'],['diff','J’ai du mal à lire']]],['ouie','Mon audition',[['ok','J’entends bien'],['diff','J’entends mal']]],['mains','Mes mains',[['ok','Elles sont à l’aise'],['diff','Raides ou tremblantes']]],['mob','Pour me déplacer',[['debout','Je marche, avec ou sans aide'],['assis','Je reste assis'],['lit','Je reste au lit']]],['dur','Durée qui me convient',[[10,'10 minutes'],[20,'20 minutes'],[30,'30 minutes'],[45,'45 minutes']]],['niv','Niveau des jeux',[[0,'Classique'],[1,'Connaisseur'],[2,'Expert']]],['fs','Taille du texte',[[0,'Grand'],[1,'Très grand'],[2,'Énorme']]],['c','Couleurs',[[false,'Normales'],[true,'Très contrastées (noir et jaune)']]],['voice','Lecture à voix haute',[[false,'Non'],[true,'Oui, tout me lire']]],['anim','Animations à l’écran',[[true,'Oui'],[false,'Non, écran immobile']]]];
+function renderProfile(){$('pName').value=S.p.name;$('pCare').value=S.p.care;$('pTel').value=S.p.tel;
+ $('pForm').innerHTML=QS.map(([k,t,o,multi])=>`<div class="q"><h2>${t}</h2>${multi?'<p class="muted small" style="margin:0">Plusieurs choix possibles.</p>':''}<div class="seg">${o.map(([v,l])=>`<button data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${multi?S.p[k].includes(v):S.p[k]===v}">${l}</button>`).join('')}</div>${k==='mob'?'<p class="muted small" style="margin:0">Sécurité : si vous restez assis ou au lit, les activités debout ne vous sont jamais proposées.</p>':''}</div>`).join('')}
+
+/* ---------- ANIMATEUR ---------- */
+function renderAdmin(){const L=S.log;
+ const base={p:19,s:46,d:22,c:89,g:71,sat:84};
+ $('kpi').innerHTML=[[base.p+'/24','résidents ont participé au moins une fois'],[base.s+L.length,'séances cette semaine'],[base.d+' min','durée moyenne d’une séance'],[base.c+' %','séances menées jusqu’au bout'],[base.g+' %','des séances faites à plusieurs'],[base.sat+' %','se sentent « bien » après']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ const cnt={memoire:12,musique:11,mouvement:9,souvenirs:7,culture:8,jeux:10,creation:4,nature:3};L.forEach(l=>cnt[l.c]=(cnt[l.c]||0)+1);const mx=Math.max(...Object.values(cnt));
+ $('byCat').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${CATS[k]}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('');
+ $('mood').innerHTML=[['Avant la séance',52],['Après la séance',84]].map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v} %</b></div>`).join('');
+ const st={'Fatigue':3,'Plus envie':1,'Trop difficile':1,'Douleur ou malaise':0};L.forEach(l=>{if(l.fin.startsWith('Arrêtée')){const r=l.fin.slice(10);const key=r==='fatigue'?'Fatigue':r==='plus envie'?'Plus envie':r==='trop difficile'?'Trop difficile':'Douleur ou malaise';st[key]++}});
+ $('stops').innerHTML=Object.entries(st).map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><i style="width:${v*15}%;${n==='Douleur ou malaise'?'background:var(--red)':''}"></i></div><b>${v}</b></div>`).join('');
+ const rows=[...L.map(l=>[l.d,l.t,l.mode,l.m0,l.m1,l.fin]),...SAMPLE_LOG].slice(0,12);
+ $('logT').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]==null?'—':MOODS[r[3]]} → ${r[4]==null?'—':MOODS[r[4]]}</td><td>${esc(r[5])}</td></tr>`).join('');
+ $('rep').textContent=REPORT;
+ $('rules').innerHTML=RULES.map(r=>`<p class="rule">${r}</p>`).join('');$('design').innerHTML=DESIGN.map(r=>`<p class="rule" style="border-color:var(--p)">${r}</p>`).join('');
+ $('refs').innerHTML=REFS.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}
+const REPORT=`RAPPORT MENSUEL D'ENGAGEMENT — BELLE HEURE
+Établissement : ____________   Mois : ____________   Rédigé par : ____________
+
+1. PARTICIPATION
+   • Taux de participation : résidents ayant fait ≥ 1 activité / résidents inscrits      ___ %   (objectif ≥ 75 %)
+   • Régularité : résidents ayant participé ≥ 2 fois par semaine                         ___ %
+   • Résidents jamais venus ce mois-ci (noms, à revoir en équipe) :                      ____________
+   • Séances réalisées : ___   dont en groupe ___   dont à distance ___   dont seul ___
+
+2. QUALITÉ DE L'EXPÉRIENCE
+   • Taux d'achèvement : séances terminées / séances commencées                          ___ %   (objectif ≥ 85 %)
+   • Humeur « bien » avant → après (3 visages)                                           ___ % → ___ %
+   • Activités préférées (top 3, par nombre de « Je veux refaire ») :                    ____________
+   • Activités les moins appréciées ou souvent arrêtées :                                ____________
+
+3. LIEN SOCIAL
+   • Part des séances faites à plusieurs                                                 ___ %
+   • Appels avec les familles (nombre, familles différentes)                             ___ / ___
+   • Petits signes envoyés aux groupes                                                   ___
+   • Nouveaux groupes créés                                                              ___
+
+4. SÉCURITÉ
+   • Arrêts pour « douleur ou malaise » (détail de chaque cas + suite donnée)            ___
+   • Chutes ou incidents pendant une activité                                            ___
+   • Activités physiques réalisées sans liste « Avant de commencer » cochée              0 (attendu)
+   • Profils à revoir avec le médecin ou le kiné (mobilité, fatigue)                     ____________
+
+5. ACCESSIBILITÉ ET USAGE DE L'APPLICATION
+   • Réglages utilisés : texte « Énorme » ___ %   contraste fort ___ %   voix ___ %
+   • Difficultés observées (boutons ratés, écrans incompris, aide demandée) :           ____________
+
+6. PAROLES DE RÉSIDENTS ET DE FAMILLES (2 ou 3 citations, avec leur accord)
+   ____________
+
+7. DÉCISIONS POUR LE MOIS PROCHAIN
+   • Activités à ajouter / retirer / adapter :                                           ____________
+   • Personnes à accompagner davantage :                                                 ____________
+   • Améliorations demandées pour l'application :                                        ____________
+
+Comment lire les chiffres : on compare au mois précédent plutôt qu'à un absolu. Un taux
+d'achèvement bas sur une activité signale une activité trop longue ou trop difficile, pas
+un échec des résidents. Les données restent dans l'établissement et ne nomment personne
+en dehors de l'équipe.`;
+const RULES=["Aucune activité debout n'est proposée à une personne dont le profil dit « je reste assis » ou « au lit ». Elle est mise à part, et seul un soignant peut la proposer.","Pour chaque activité physique, la liste « Avant de commencer » (chaise stable sans roulettes, pieds au sol, eau, pas de douleur) doit être cochée avant que le bouton « Commencer » s'active.","Chaque activité affiche ses risques et ses signaux d'arrêt dans un encadré rouge, lisible et lu à voix haute.","Le bouton « Je veux m'arrêter » est présent à chaque étape. En cas de « douleur ou malaise », l'écran demande de rester assis, propose d'appeler l'aidant et rappelle le 15 et le 112.","Le bouton « J'ai besoin d'aide » est visible sur tous les écrans.","Après une chute, une opération ou un problème cardiaque récent, les activités physiques demandent d'abord l'accord du médecin ou du kiné.","La durée proposée ne dépasse jamais celle choisie dans le profil, pour limiter la fatigue.","Pas de dégustation ni d'odeurs piquantes sans vérification par l'équipe soignante (régimes, textures, respiration)."];
+const DESIGN=["Texte de base à 21 px minimum, réglable jusqu'à 25 px, police Atkinson Hyperlegible, conçue pour les personnes qui voient mal.","Boutons d'au moins 64 px de haut, bien espacés, avec un mot écrit : jamais d'icône seule.","Contraste fort par défaut, et un mode noir et jaune encore plus marqué.","Une seule action principale par écran, une étape à la fois, et toujours un bouton pour revenir.","On parle aux utilisateurs en adultes : pas de félicitations à chaque geste, des contenus exigeants et trois niveaux de difficulté. On adapte l'outil (taille, voix, durée), jamais l'ambition.","Pas de chronomètre ni d'écran qui disparaît tout seul : chacun va à son rythme.","Date, jour et moment de la journée affichés en haut, pour aider à se repérer.","Tout peut être lu à voix haute, lentement.","Les réglages se font en touchant des phrases (« J'entends mal ») plutôt qu'en remplissant des formulaires."];
+const REFS=[["Principes de l'exercice sur chaise pour les personnes âgées (BMC Geriatrics, 2014)","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4039312/"],["Exercice à domicile et chutes après 80 ans, essai randomisé (Annals of Medicine, 2025)","https://pubmed.ncbi.nlm.nih.gov/39918027/"],["Réminiscence et solitude, méta-analyse (Age and Ageing, 2025)","https://pubmed.ncbi.nlm.nih.gov/40434177/"],["Stimulation cognitive : adapter sans mettre en échec (Capretraite)","https://www.capretraite.fr/blog/maladie-alzheimer/alzheimer-en-ehpad-les-5-activites-de-stimulation-qui-ralentissent-le-declin-selon-les-etudes/"],["Concevoir des outils numériques pour les personnes âgées (Smashing Magazine)","https://www.smashingmagazine.com/2015/02/designing-digital-technology-for-the-elderly/"]];
+
+/* ---------- AIDE ---------- */
+function help(){open("J'ai besoin d'aide",`<h1>Restez calme, on prévient quelqu'un.</h1>
+ <div class="safe"><h3>En cas d'urgence</h3><p style="font-size:1.3rem;margin:.3rem 0"><b>SAMU : <a href="tel:15">15</a></b> &nbsp; · &nbsp; <b>Urgences : <a href="tel:112">112</a></b></p><p>Douleur dans la poitrine, malaise, chute, difficulté à parler ou à respirer : appelez tout de suite.</p></div>
+ <h2>Mon aidant de confiance</h2><p style="font-size:1.2rem">${S.p.care?esc(S.p.care)+(S.p.tel?' — '+esc(S.p.tel):''):'Pas encore renseigné : à compléter dans « Mon profil ».'}</p>
+ <button class="big" id="callHelp" style="font-size:1.25rem;min-height:4rem">Prévenir mon aidant</button><p id="helpOut" role="status" style="font-size:1.15rem;font-weight:700"></p>
+ <p class="muted small">Dans ce prototype, le bouton n'envoie pas encore de message : il sera relié au système d'appel de l'établissement ou au téléphone de l'aidant.</p>`);say("Restez calme. En cas d'urgence, appelez le 15 ou le 112.")}
+
+/* ---------- ROUTAGE ---------- */
+const VIEWS=['accueil','activites','jeux','groupes','profil','animateur'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(!sheet.hidden)close()}
+function renderAll(){applyDisplay();tick();renderHome();renderActs();renderGG();renderGroups();renderProfile();renderAdmin()}
+
+/* ---------- ÉVÉNEMENTS ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.go){location.hash=d.go;if(!sheet.hidden)close()}
+ if(d.filter){filt=d.filter;location.hash='activites';renderActs()}
+ if(d.f){filt=d.f;renderActs()}
+ if(d.gf){gf=d.gf;renderGG()}
+ if(d.act)openAct(d.act);
+ if(d.gact){openAct(d.gact);if(run)run.grp=true}
+ if(d.game)games[d.game]();
+ if(d.join!=null)join(+d.join);
+ if(d.say!=null&&d.say)say(d.say);
+ if(d.close!=null)close();
+ if(d.sign){$('signOut').textContent=`« ${d.sign} » a été affiché pour le groupe.`;speak('Message envoyé')}
+ if(d.m0!=null){run.m0=+d.m0;body.querySelectorAll('[data-m0]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+ if(d.m1!=null){log(true,'Terminée',+d.m1);body.innerHTML=`<h1>Merci ${esc(S.p.name)} !</h1><p style="font-size:1.2rem">Souhaitez-vous qu'on vous la repropose ?</p><div class="row"><button class="big" id="shX2">Oui, avec plaisir</button><button id="shX3">Plutôt autre chose</button></div>`}
+ if(d.stop!=null)stopDo(+d.stop);
+ if(d.k){const v=JSON.parse(d.v);if(d.k==='inter'){const s=S.p.inter;S.p.inter=s.includes(v)?s.filter(x=>x!==v):[...s,v]}else S.p[d.k]=v;save();applyDisplay();renderProfile();renderHome();renderActs();const b=document.querySelector(`[data-k="${d.k}"][data-v='${d.v}']`);if(b)b.focus()}
+ switch(t.id){case 'shX':case 'shX2':close();break;case 'shX3':close();location.hash='activites';break;
+  case 'go':run.i=0;step();break;case 'next':if(run.i<run.a.s.length-1){run.i++;step()}else endAsk();break;case 'prev':run.i--;step();break;
+  case 'sayS':say(run.a.s[run.i]);break;case 'stop':stopAsk();break;
+  case 'callHelp':{const o=$('helpOut');const m=`Votre aidant ${S.p.care?esc(S.p.care)+' ':''}va être prévenu (simulation).`;if(o)o.textContent=m;else body.insertAdjacentHTML('beforeend',`<p role="status" style="font-size:1.15rem;font-weight:700">${m}</p>`);break}
+  case 'helpBtn':help();break;
+  case 'fsm':S.p.fs=Math.max(0,S.p.fs-1);save();applyDisplay();renderProfile();break;
+  case 'fsp':S.p.fs=Math.min(2,S.p.fs+1);save();applyDisplay();renderProfile();break;
+  case 'vox':S.p.voice=!S.p.voice;save();applyDisplay();renderProfile();if(S.p.voice)say('La lecture à voix haute est activée.');break;
+  case 'copyRep':{const done=()=>$('copyMsg').textContent='Modèle copié.';try{navigator.clipboard.writeText(REPORT).then(done,()=>{$('copyMsg').textContent='Copie refusée : sélectionnez le texte ci-dessous.'})}catch(err){$('copyMsg').textContent='Sélectionnez le texte ci-dessous.'}break}}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-pre]')){const all=[...body.querySelectorAll('[data-pre]')].every(c=>c.checked);$('go').disabled=!all}});
+['pName','pCare','pTel'].forEach(id=>$(id).addEventListener('input',e=>{S.p[{pName:'name',pCare:'care',pTel:'tel'}[id]]=e.target.value;save();tick()}));
+$('fGrp').addEventListener('submit',e=>{e.preventDefault();S.groups.push({n:$('gN').value.trim(),a:$('gA').value,d:$('gD').value,h:$('gH').value,r:$('gR').checked,m:[S.p.name]});save();$('gN').value='';renderGroups();renderHome();speak('Le groupe est créé.');$('grpList').lastElementChild.scrollIntoView({block:'center'})});
+$('fInv').addEventListener('submit',e=>{e.preventDefault();const n=$('iN').value.trim(),g=S.groups[+$('iG').value];const msg=`Bonjour ${n}, c'est ${S.p.name} ! Je t'invite à rejoindre mon groupe « ${g.n} » sur Belle Heure, chaque ${g.d} à ${g.h}${g.r?', on peut se voir en vidéo':''}. Ça me ferait très plaisir.`;
+ if(!g.m.includes(n))g.m.push(n);save();renderGroups();$('invOut').innerHTML=`<p style="font-weight:700">Invitation prête. ${esc(n)} est ajouté au groupe. Un proche peut l'envoyer par SMS ou par e-mail :</p><textarea rows="4" style="width:100%" readonly>${esc(msg)}</textarea>`});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close()});
+window.addEventListener('hashchange',route);
+renderAll();route();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
