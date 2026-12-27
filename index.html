@@ -27,6 +27,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root[data-anim=off] *{animation:none!important;transition:none!important}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belle Heure">
+<link rel="stylesheet" href="/guide.css">
+<script src="/guide.js" defer></script>
 </head>
 <body>
 
@@ -38,6 +45,9 @@ header button{background:transparent;color:var(--onp);border-color:var(--onp);mi
 header button.help{background:var(--red);border-color:#fff;color:#fff}
 [data-c=fort] header button.help{background:#000;color:#ff7b6b;border-color:#ff7b6b}
 header button[aria-pressed=true]{background:var(--sun);color:#17111a}
+header .short{display:none}
+/* Téléphone : le bandeau reste visible mais tient en deux lignes au lieu de quatre (le jour est déjà dit dans le message d'accueil) */
+@media (max-width:600px){header .wrap{gap:.45rem;padding-block:.45rem}header .brand span{display:none}header .row{display:grid;grid-template-columns:auto auto 1fr 1fr;gap:.4rem;width:100%}header button{padding:.2rem .6rem}header .long{display:none}header .short{display:inline}}
 </style>
 <header>
  <div class="wrap">
@@ -45,8 +55,8 @@ header button[aria-pressed=true]{background:var(--sun);color:#17111a}
   <div class="row" role="group" aria-label="Réglages rapides">
    <button id="fsm" aria-label="Texte plus petit">A−</button>
    <button id="fsp" aria-label="Texte plus grand">A+</button>
-   <button id="vox" aria-pressed="false">Lire à voix haute</button>
-   <button class="help" id="helpBtn">J'ai besoin d'aide</button>
+   <button id="vox" aria-pressed="false" aria-label="Lire à voix haute">Lire<span class="long"> à voix haute</span></button>
+   <button class="help" id="helpBtn" aria-label="J'ai besoin d'aide"><span class="long">J'ai besoin d'aide</span><span class="short">Aide</span></button>
   </div>
  </div>
 </header>
@@ -299,7 +309,7 @@ nav a[aria-current=page]{background:var(--p);color:var(--onp)}
 {
 /* ---------- DONNÉES ---------- */
 const CATS={memoire:'Mémoire et mots',musique:'Musique et chant',mouvement:'Bouger en douceur',creation:'Créer de ses mains',jeux:'Jeux de société',souvenirs:'Souvenirs et conversation',culture:'Culture et débats',nature:'Nature et sens'};
-const INTER={musique:'La musique',jeux:'Les jeux',souvenirs:'Raconter ses souvenirs',memoire:'Les mots, les quiz',mouvement:'Bouger',creation:'Les travaux manuels',nature:'Les plantes, les odeurs',cuisine:'La cuisine',culture:'L\u2019actualité, les livres, les débats'};
+const INTER={musique:'La musique',jeux:'Les jeux',souvenirs:'Raconter ses souvenirs',memoire:'Les mots, les quiz',mouvement:'Bouger',creation:'Les travaux manuels',nature:'Les plantes, les odeurs',cuisine:'La cuisine',culture:'L’actualité, les livres, les débats'};
 const GEN={vue:"Gros caractères, objets plus grands et contrastés ; tout est aussi lu à voix haute.",ouie:"Consignes affichées en très gros et montrées par un geste ; placez-vous près de l'animateur.",mains:"Version avec objets plus gros, ou un proche fait les gestes et vous décidez."};
 const A=[
 {id:'gym',t:'Gymnastique douce sur chaise',cat:'mouvement',dur:15,lvl:1,needs:['mains'],modes:['solo','groupe','distance'],tags:['mouvement'],d:"Réveiller les articulations sans jamais se lever.",
@@ -374,7 +384,7 @@ const GG=[
 {n:'La bataille avec les petits-enfants',k:'Cartes',p:'2',m:'Cartes géantes',r:"Le jeu le plus simple à partager avec les tout-petits, en visite ou en vidéo.",a:"Cartes à gros index, posées sur un support incliné."},
 {n:'Les 7 familles',k:'Cartes',p:'3 à 5',m:'Jeu de 7 familles illustré',r:"On demande à un joueur une carte qui manque à sa famille ; la première famille complète gagne.",a:"Les cartes restent face visible sur un présentoir : on joue de mémoire sans les tenir."},
 {n:'La belote avec aide-mémoire',k:'Cartes',p:'4',m:'Cartes géantes, fiche de la valeur des cartes',r:"Pour les habitués : la partie habituelle, avec la fiche des points posée sur la table.",a:"Le score est compté par l'animateur."},
-{n:'Le bridge',k:'Cartes',p:'4',m:'Cartes à gros index, boîtes d\u2019enchères',r:"Partie libre ou tournoi en duplicate une fois par mois, pour les joueurs confirmés.",a:"Enchères posées sur la table plutôt qu'annoncées, pour ceux qui entendent mal."},
+{n:'Le bridge',k:'Cartes',p:'4',m:'Cartes à gros index, boîtes d’enchères',r:"Partie libre ou tournoi en duplicate une fois par mois, pour les joueurs confirmés.",a:"Enchères posées sur la table plutôt qu'annoncées, pour ceux qui entendent mal."},
 {n:'Le tarot',k:'Cartes',p:'3 à 5',m:'Jeu de tarot à gros index',r:"Les règles habituelles, avec un tableau de points tenu par l'animateur.",a:"Porte-cartes pour les mains raides."},
 {n:'Le Scrabble',k:'Lettres',p:'2 à 4',m:'Plateau à lettres en relief',r:"En duplicate : tout le monde joue le même tirage, on compare les meilleurs mots.",a:"Chevalet incliné et lettres agrandies."},
 {n:'Échecs et dames',k:'Réflexion',p:'2',m:'Grand échiquier, pièces lestées',r:"Parties entre résidents, ou contre un collégien du quartier.",a:"Problèmes d'échecs à résoudre seul, en 2 ou 3 coups."},
@@ -638,6 +648,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close
 window.addEventListener('hashchange',route);
 renderAll();route();setInterval(tick,30000);
 }
+</script>
+<script>
+/* Animations douces (Web Animations API) pour un public âgé : lentes, sans rebond ni défilement, uniquement des apparitions.
+   Coupées par le réglage « animations » de l'appli et par la préférence de l'appareil. */
+(function(){
+ var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function off(){return reduce.matches||root.dataset.anim==='off'}
+ var EASE='cubic-bezier(.22,1,.36,1)';
+ function show(sec){
+  if(off()||!sec)return;
+  var items=sec.querySelectorAll('h1, .hero p, .sug, .quick button, .sect > h2, .sess article, .grid > .card, .play button, .q');
+  Array.prototype.slice.call(items,0,24).forEach(function(el,i){
+   el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:700,delay:Math.min(i*80,900),easing:EASE,fill:'backwards'});
+  });
+ }
+ new MutationObserver(function(list){list.forEach(function(m){var s=m.target;if(m.attributeName==='hidden'&&!s.hidden&&m.oldValue!==null)show(s)})})
+  .observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+ show(document.querySelector('[data-v]:not([hidden])'));
+ // fenêtre d'activité : elle monte doucement
+ var sh=document.getElementById('sheet');
+ if(sh)new MutationObserver(function(){if(!sh.hidden&&!off()){var c=sh.firstElementChild||sh;c.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:500,easing:EASE})}}).observe(sh,{attributes:true,attributeFilter:['hidden']});
+ // appui : le bouton s'enfonce légèrement, pour confirmer qu'il a bien été touché
+ document.addEventListener('pointerdown',function(e){if(off()||!e.target.closest)return;var b=e.target.closest('button');if(b)b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'none'}],{duration:260,easing:EASE})});
+})();
 </script>
 </body>
 </html>

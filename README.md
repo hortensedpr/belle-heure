@@ -12,14 +12,15 @@ Activités, jeux et groupes pensés pour les personnes d'environ 90 ans, et pour
 - **Sécurité :** les activités debout sont masquées si la personne reste assise, une liste « avant de commencer » doit être cochée pour les activités physiques, un bouton « je veux m'arrêter » est présent à chaque étape et un bouton d'aide est visible partout (15 / 112).
 - **Groupes :** séances en salle ou à distance, invitation d'un proche, petits signes au groupe.
 - **Espace animateur :** tableau de bord d'engagement (participation, achèvement, humeur avant/après, arrêts) et modèle de rapport mensuel.
+- **Mode d'emploi intégré :** à quoi sert l'appli, comment elle marche et comment l'installer sur l'écran d'accueil.
 
 ## Choix de conception
 Texte de 21 à 25 px (police Atkinson Hyperlegible), boutons de 64 px minimum, mode très contrasté noir et jaune, lecture à voix haute, une action par écran, aucun chronomètre. Le ton s'adresse à des adultes, avec des contenus exigeants : on adapte l'outil, pas l'ambition.
 
 ## Technique
-Une seule page HTML/CSS/JavaScript, sans dépendance ni serveur. Le profil et l'historique restent dans le navigateur (localStorage). Synthèse vocale native (Web Speech API).
+Une page HTML/CSS/JavaScript (plus la fenêtre « Mode d'emploi » : `guide.js`, `guide.css`), sans dépendance ni serveur. Le profil et l'historique restent dans le navigateur (localStorage). Synthèse vocale native (Web Speech API).
 
 Prototype : la visio et l'alerte à l'aidant sont simulées.
 
 ---
-*Activities, games and groups for people around 90, with an engagement dashboard for care staff. Single-file web app, accessibility-first (large type, high contrast, text-to-speech).*
+*Activities, games and groups for people around 90, with an engagement dashboard for care staff. Single-page web app, accessibility-first (large type, high contrast, text-to-speech).*
