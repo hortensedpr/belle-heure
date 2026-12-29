@@ -51,8 +51,8 @@ header .short{display:none}
  <div class="wrap">
   <div class="brand"><b>Belle Heure</b><span id="clock">Aujourd'hui</span></div>
   <div class="row" role="group" aria-label="Réglages rapides">
-   <button id="fsm" aria-label="Texte plus petit">A−</button>
-   <button id="fsp" aria-label="Texte plus grand">A+</button>
+   <button id="fsm" aria-label="A−, texte plus petit">A−</button>
+   <button id="fsp" aria-label="A+, texte plus grand">A+</button>
    <button id="vox" aria-pressed="false" aria-label="Lire à voix haute">Lire<span class="long"> à voix haute</span></button>
    <button class="help" id="helpBtn" aria-label="J'ai besoin d'aide"><span class="long">J'ai besoin d'aide</span><span class="short">Aide</span></button>
   </div>
@@ -464,7 +464,7 @@ const FILTS=[['tout','Toutes'],['groupe','En groupe'],['solo','Seul'],['distance
 function renderActs(){$('filters').innerHTML=FILTS.map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${n}</button>`).join('');
  const list=A.map(a=>({a,f:fit(a)}));const pass=({a})=>filt==='tout'||a.modes.includes(filt)||a.cat===filt||(filt==='assis'&&a.lvl<2);
  const ok=list.filter(x=>x.f.ok&&pass(x)).sort((x,y)=>y.f.sc-x.f.sc);
- $('actList').innerHTML=ok.map(({a,f})=>`<article class="card"><span class="cat">${CATS[a.cat]}${f.sc>=3?' · Pour vous':''}</span><h3>${esc(a.t)}</h3><p style="margin:0">${esc(a.d)}</p><div>${chips(a)}</div>${f.notes.map(n=>`<div class="note"><b>Adapté pour vous :</b> ${esc(n)}</div>`).join('')}<button class="big" data-act="${a.id}">${a.game?'Jouer':'Voir et commencer'}</button></article>`).join('')||'<p>Aucune activité dans ce choix. Essayez « Toutes ».</p>';
+ $('actList').innerHTML=ok.map(({a,f})=>`<article class="card"><span class="cat">${CATS[a.cat]}${f.sc>=3?' · Pour vous':''}</span><h2 class="h3">${esc(a.t)}</h2><p style="margin:0">${esc(a.d)}</p><div>${chips(a)}</div>${f.notes.map(n=>`<div class="note"><b>Adapté pour vous :</b> ${esc(n)}</div>`).join('')}<button class="big" data-act="${a.id}">${a.game?'Jouer':'Voir et commencer'}</button></article>`).join('')||'<p>Aucune activité dans ce choix. Essayez « Toutes ».</p>';
  $('actOff').innerHTML=list.filter(x=>!x.f.ok).map(({a,f})=>`<article class="card off"><h3>${esc(a.t)}</h3><div class="note">${esc(f.why)}</div><p class="small muted" style="margin:0">Un soignant peut la proposer s'il le juge possible.</p></article>`).join('')||'<p class="muted">Aucune : toutes les activités vous conviennent.</p>'}
 
 /* ---------- FICHE + DÉROULÉ ---------- */
