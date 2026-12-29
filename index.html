@@ -77,12 +77,16 @@ header .short{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sess time{color:var(--sun)}}
 </style>
 <section data-v="accueil">
- <div class="objet">
-  <div class="objet-scene" id="objScene"><h1 id="objT"></h1><div class="objet-img"><img id="objImg" alt=""></div></div>
-  <div class="objet-dit" aria-live="polite">
+ <div class="salon">
+  <div class="poste">
+   <div class="cadre"><div class="ecran" id="ecran"><img id="objImg" alt=""><h1 id="objT"></h1><div class="neige" aria-hidden="true"></div></div></div>
+   <div class="reglages"><div class="grille" aria-hidden="true"></div><b>Chaîne <span id="objN">1</span></b><button class="bouton" id="objDial" aria-label="Changer de chaîne"></button></div>
+  </div>
+  <div class="dit" aria-live="polite">
    <h2 id="objQ"></h2><p id="objP"></p>
-   <button class="big" id="objNext">Un autre souvenir</button>
-   <div class="duo"><button id="objSay">Écouter</button><button data-act="mots">À plusieurs</button></div>
+   <button class="big" id="objNext">Changer de chaîne</button>
+   <div class="duo"><button id="objSay">Écouter</button><button id="objPrev">Revenir</button></div>
+   <button data-act="mots">En parler à plusieurs</button>
   </div>
  </div>
  <div class="hero"><div class="wrap">
@@ -277,7 +281,7 @@ nav a[aria-current=page]{background:var(--p);color:var(--onp)}
  <a href="#activites"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.7 8 8.3.9-6.2 5.6 1.8 8.5L16 21.6 8.4 26l1.8-8.5L4 11.9l8.3-.9z" fill="currentColor"/></svg>Activités</a>
  <a href="#jeux"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="4" width="14" height="20" rx="2" fill="currentColor"/></svg>Jeux</a>
  <a href="#groupes"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="4.5" fill="currentColor"/><circle cx="22" cy="11" r="4.5" fill="currentColor"/><path d="M2 28c0-6 3.5-9 8-9s8 3 8 9M14 28c0-6 3.5-9 8-9s8 3 8 9" fill="currentColor"/></svg>Groupes</a>
- <a href="#profil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6" fill="currentColor"/><path d="M4 29c0-7 5-11 12-11s12 4 12 11z" fill="currentColor"/></svg>Mon profil</a>
+ <a href="#profil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6" fill="currentColor"/><path d="M4 29c0-7 5-11 12-11s12 4 12 11z" fill="currentColor"/></svg>Profil</a>
 </div></nav>
 
 <!-- OVERLAY -->
@@ -679,7 +683,7 @@ renderAll();route();setInterval(tick,30000);
  document.addEventListener('pointerdown',function(e){if(off()||!e.target.closest)return;var b=e.target.closest('button');if(b)b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'none'}],{duration:260,easing:EASE})});
 })();
 </script>
-<link rel="stylesheet" href="/objet.css">
-<script src="/objet.js"></script>
+<link rel="stylesheet" href="/poste.css">
+<script src="/poste.js"></script>
 </body>
 </html>

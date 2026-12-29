@@ -1,4 +1,4 @@
-:root{--gd-bg:var(--bg);--gd-ink:var(--ink);--gd-mute:var(--mute);--gd-ac:var(--p);--gd-aci:var(--onp);--gd-line:var(--ink);--gd-bl:var(--onp);--gd-bi:var(--onp);--gd-r:16px;--gd-font:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;--gd-h:700 1.6rem/1.15 'Atkinson Hyperlegible',Verdana,Arial,sans-serif;--gd-fs:1rem}
+:root{--gd-bg:var(--bg);--gd-ink:var(--ink);--gd-mute:var(--mute);--gd-ac:var(--p);--gd-aci:var(--onp);--gd-line:var(--ink);--gd-bl:var(--ink);--gd-bi:var(--ink);--gd-r:28px;--gd-font:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;--gd-h:700 1.6rem/1.15 'Atkinson Hyperlegible',Verdana,Arial,sans-serif;--gd-fs:1rem}
 /* Guide de l'appli (fenêtre et bouton « ? ») */
 .gd-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;white-space:nowrap;width:40px;height:40px;min-width:40px;min-height:40px;margin:0;padding:0;border-radius:50%;border:1.5px solid var(--gd-bl)!important;background:transparent!important;color:var(--gd-bi)!important;font:700 18px/1 var(--gd-font);cursor:pointer}
 .gd-btn.gd-long{width:auto;max-width:100%;white-space:normal;height:auto;padding:10px 16px;border-radius:999px;font-size:15px;line-height:1.25}
