@@ -64,3 +64,4 @@ nav{border:0;background:light-dark(#fff,#1c0a20)}nav a{border-radius:1.6rem}
 @media(max-width:380px){.brand b,header .brand b{font-size:1.4rem!important}.gd-btn.gd-long{padding:8px 11px;font-size:13px}}
 @media(max-width:600px) and (max-height:900px){.ecran{height:clamp(130px,21svh,200px)}.poste{padding:.65rem .7rem}.bouton{width:2.6rem;height:2.6rem}}
 @media(max-width:600px) and (max-height:700px){.dit>p{display:none}}
+#shX{white-space:nowrap;flex:none;padding-inline:1.2rem}
