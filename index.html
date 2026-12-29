@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belle Heure</title>
 <meta name="description" content="Belle Heure : activités, jeux et groupes pensés pour les personnes de 90 ans environ.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#150f18);--ink:light-dark(#17111a,#f7f2f8);--mute:light-dark(#463c49,#d6cbd9);--p:light-dark(#4b1e4f,#3a1640);--onp:#fff;--sun:#ffcf3f;--red:light-dark(#b8260f,#ff8a6e);--soft:light-dark(#f5eff6,#231a27);--line:light-dark(#cbbccd,#54435a);--fs:21px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -79,8 +77,16 @@ header .short{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sess time{color:var(--sun)}}
 </style>
 <section data-v="accueil">
+ <div class="objet">
+  <div class="objet-scene" id="objScene"><h1 id="objT"></h1><div class="objet-img"><img id="objImg" alt=""></div></div>
+  <div class="objet-dit" aria-live="polite">
+   <h2 id="objQ"></h2><p id="objP"></p>
+   <button class="big" id="objNext">Un autre souvenir</button>
+   <div class="duo"><button id="objSay">Écouter</button><button data-act="mots">À plusieurs</button></div>
+  </div>
+ </div>
  <div class="hero"><div class="wrap">
-  <h1 id="hello">Bonjour Madeleine</h1>
+  <h2 id="hello" style="font-size:2rem">Bonjour Madeleine</h2>
   <p id="orient">Nous sommes samedi. Voici ce que je vous propose aujourd'hui.</p>
   <div class="today">
    <div class="sug" id="sug"></div>
@@ -673,5 +679,7 @@ renderAll();route();setInterval(tick,30000);
  document.addEventListener('pointerdown',function(e){if(off()||!e.target.closest)return;var b=e.target.closest('button');if(b)b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'none'}],{duration:260,easing:EASE})});
 })();
 </script>
+<link rel="stylesheet" href="/objet.css">
+<script src="/objet.js"></script>
 </body>
 </html>
