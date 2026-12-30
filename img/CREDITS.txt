@@ -1,3 +1,7 @@
-Photos : modeles sous licence MIT de Creative Tim (fiat, burano, paris : Paper Kit 2) et de Start Bootstrap (croissant, cafes : Business Casual ; telephone : Clean Blog).
-https://opensource.org/license/mit
-Polices Atkinson Hyperlegible et Caprasimo : SIL Open Font License.
+deuxcv : Frederic.laurent39, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2cv_1987.jpg
+etretat : Jorg Braukmann, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aiguille_et_Porte_d%C2%B4Aval.jpg
+honfleur : Monster4711, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20210825_Honfleur_-25.jpg
+croissants : Raysonho, CC0, https://commons.wikimedia.org/wiki/File:APileOfCroissants.jpg
+(ces quatre photos ont ete redimensionnees)
+burano, paris : Paper Kit 2, Creative Tim, licence MIT. cafes, telephone : Business Casual et Clean Blog, Start Bootstrap, licence MIT.
+Polices Atkinson Hyperlegible et Literata : SIL Open Font License.
