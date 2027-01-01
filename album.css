@@ -75,3 +75,8 @@ nav{border:0;background:var(--bg)}nav a{border-radius:14px}
 
 /* petit écran : le nom s’efface au défilement, les réglages et « Aide » restent */
 @media(max-width:600px){header{top:-2.75rem}nav a{font-size:.72rem;letter-spacing:-.02em}}
+
+/* petits téléphones : photo et marges réduites pour que « Tourner la page » ne cache jamais la fin du texte */
+@media(max-width:600px) and (max-height:800px){.photo img{height:16svh}.page{padding:.7rem .8rem .7rem}.texte .nom{margin-top:.5rem}}
+@media(max-width:600px) and (max-height:700px){.photo{padding:.3rem}.photo img{height:10svh}.page{padding:.5rem .7rem}.texte .nom{margin:.3rem 0 .1rem;font-size:.95rem}.texte h1{font-size:1.15rem;margin-bottom:.2rem}.texte p{line-height:1.28}}
+@media(max-width:600px) and (min-height:655px) and (max-height:700px){.photo img{height:13.5svh}}
