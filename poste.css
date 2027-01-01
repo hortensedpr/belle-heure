@@ -65,3 +65,7 @@ nav{border:0;background:light-dark(#fff,#1c0a20)}nav a{border-radius:1.6rem}
 @media(max-width:600px) and (max-height:900px){.ecran{height:clamp(130px,21svh,200px)}.poste{padding:.65rem .7rem}.bouton{width:2.6rem;height:2.6rem}}
 @media(max-width:600px) and (max-height:700px){.dit>p{display:none}}
 #shX{white-space:nowrap;flex:none;padding-inline:1.2rem}
+
+/* petit écran : le nom s'efface au défilement, les réglages et « Aide » restent ; l'action du poste est visible d'emblée */
+@media(max-width:600px){header{top:-2.75rem}nav a{font-size:.72rem;letter-spacing:-.02em}}
+@media(max-width:600px) and (max-height:740px){.ecran{height:112px}.poste{padding:.55rem .6rem;margin-bottom:.5rem}nav a{min-height:3.7rem}.salon{gap:.5rem}}
