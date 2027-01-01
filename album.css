@@ -72,3 +72,6 @@ nav{border:0;background:var(--bg)}nav a{border-radius:14px}
 @media(max-width:380px){.brand b,header .brand b{font-size:1.3rem!important}.gd-btn.gd-long{padding:8px 11px;font-size:13px}}
 @media(max-width:600px) and (max-height:700px){.photo img{height:15svh}.texte .nom{margin-top:.5rem;font-size:1rem}.texte h1{font-size:1.3rem}}
 .livre.main,.livre.main *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+
+/* petit écran : le nom s’efface au défilement, les réglages et « Aide » restent */
+@media(max-width:600px){header{top:-2.75rem}nav a{font-size:.72rem;letter-spacing:-.02em}}
