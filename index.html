@@ -78,14 +78,15 @@ header .short{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sess time{color:var(--sun)}}
 </style>
 <section data-v="accueil">
- <div class="album">
-  <div class="livre" id="livre" aria-live="polite"></div>
-  <button class="tourne" id="albNext">Tourner la page</button>
-  <div class="gestes">
-   <button id="albPrev">Revenir</button><button id="albSay">Écouter la page</button>
-   <button class="seul" data-act="mots">En parler à plusieurs</button>
+ <div class="piece" id="piece">
+  <div class="chambre" aria-hidden="true"><div class="cadre" id="cadre"><div class="vue" id="vue"></div></div></div>
+  <div class="mur-texte">
+   <div class="mot" id="mot" aria-live="polite"><p class="nom" id="fenNom"></p><h1 id="fenQ"></h1><p id="fenP"></p></div>
+   <div class="actes">
+    <button class="tourne" id="fenNext">Ouvrir une autre fenêtre</button>
+    <div class="gestes"><button id="fenSay">Écouter</button><button id="fenPrev">Revenir</button><button class="seul" data-act="mots">En parler à plusieurs</button></div>
+   </div>
   </div>
-  <p class="ou" id="albOu"></p>
  </div>
  <div class="hero"><div class="wrap">
   <h2 id="hello" style="font-size:2rem">Bonjour Madeleine</h2>
@@ -101,12 +102,18 @@ header .short{display:none}
   </div>
  </div></div>
  <div class="wrap sect">
-  <h2>Avec les autres, aujourd'hui et demain</h2>
+  <h2>D'autres souvenirs</h2>
+  <div class="souv">
+   <article><img src="/img/croissants.webp" alt="Une pile de croissants dorés" loading="lazy"><div><p class="nom">Les croissants du dimanche</p><h3>Dans quelle boulangerie les achetiez-vous ?</h3><p>Au beurre ou ordinaires : chaque famille avait son avis.</p><div class="row"><button data-say="Les croissants du dimanche. Au beurre ou ordinaires : chaque famille avait son avis. Dans quelle boulangerie les achetiez-vous ?">Écouter</button><button data-act="mots">En parler</button></div></div></article>
+   <article><img src="/img/telephone.webp" alt="Téléphone noir à cadran, décroché" loading="lazy"><div><p class="nom">Le téléphone à cadran</p><h3>Quel numéro connaissez-vous encore par cœur ?</h3><p>On attendait que le cadran revienne avant de composer le chiffre suivant.</p><div class="row"><button data-say="Le téléphone à cadran. On attendait que le cadran revienne avant de composer le chiffre suivant. Quel numéro connaissez-vous encore par cœur ?">Écouter</button><button data-act="mots">En parler</button></div></div></article>
+   <article><img src="/img/cafes.webp" alt="Table ronde vue du dessus, avec huit tasses de café" loading="lazy"><div><p class="nom">Le café entre amis</p><h3>Avec qui aimiez-vous prendre le café ?</h3><p>Noir, au lait, avec un sucre ou deux : on connaissait les goûts de chacun.</p><div class="row"><button data-say="Le café entre amis. Noir, au lait, avec un sucre ou deux : on connaissait les goûts de chacun. Avec qui aimiez-vous prendre le café ?">Écouter</button><button data-act="mots">En parler</button></div></div></article>
+  </div>
+  <h2 style="margin-top:2.2rem">Avec les autres, aujourd'hui et demain</h2>
   <p class="small muted">Séances d'exemple pour la démonstration.</p>
   <div class="sess" id="sess"></div>
   <details class="credits"><summary>Crédits des photos</summary>
    <p>2 CV : <a href="https://commons.wikimedia.org/wiki/File:2cv_1987.jpg">Frederic.laurent39</a>, CC BY-SA 4.0. Étretat : <a href="https://commons.wikimedia.org/wiki/File:Aiguille_et_Porte_d%C2%B4Aval.jpg">Jörg Braukmann</a>, CC BY-SA 4.0. Honfleur : <a href="https://commons.wikimedia.org/wiki/File:20210825_Honfleur_-25.jpg">Monster4711</a>, CC BY-SA 4.0. Croissants : <a href="https://commons.wikimedia.org/wiki/File:APileOfCroissants.jpg">Raysonho</a>, CC0. Photos redimensionnées. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Texte de la licence CC BY-SA 4.0</a>.</p>
-   <p>Téléphone, café, Paris et Burano : modèles de Start Bootstrap et de Creative Tim, licence MIT.</p>
+   <p>Téléphone, café, Paris, Burano, falaise, montagne et clairière : modèles de Start Bootstrap et de Creative Tim, licence MIT. La pièce et les volets sont des images de synthèse faites pour Belle Heure.</p>
   </details>
  </div>
 </section>
@@ -145,9 +152,9 @@ header .short{display:none}
   <h1>Les jeux</h1>
   <p class="muted">Trois jeux à faire sur l'écran, chacun en trois niveaux : classique, connaisseur, expert. Pas de chronomètre.</p>
   <div class="play">
-   <button data-game="paires">Les paires savantes<span>Mémoire et culture : peintres, écrivains, capitales, inventeurs.</span></button>
-   <button data-game="proverbes">Proverbes et expressions<span>Des proverbes rares à l'origine des expressions.</span></button>
-   <button data-game="loto">Le loto<span>L'écran tire et annonce les numéros pour toute la salle.</span></button>
+   <button data-game="paires"><b>Les paires savantes</b><span>Mémoire et culture : peintres, écrivains, capitales, inventeurs.</span></button>
+   <button data-game="proverbes"><b>Proverbes et expressions</b><span>Des proverbes rares à l'origine des expressions.</span></button>
+   <button data-game="loto"><b>Le loto</b><span>L'écran tire et annonce les numéros pour toute la salle.</span></button>
   </div>
   <h2 style="margin-top:2rem">Jeux à faire autour d'une table</h2>
   <p class="muted">Jeux de cartes, de lettres et de réflexion, avec une version adaptée quand la vue ou les mains fatiguent.</p>
@@ -621,7 +628,7 @@ function help(){open("J'ai besoin d'aide",`<h1>Restez calme, on prévient quelqu
 
 /* ---------- ROUTAGE ---------- */
 const VIEWS=['accueil','activites','jeux','groupes','profil','animateur'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(!sheet.hidden)close()}
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(!sheet.hidden)close()}
 function renderAll(){applyDisplay();tick();renderHome();renderActs();renderGG();renderGroups();renderProfile();renderAdmin()}
 
 /* ---------- ÉVÉNEMENTS ---------- */
@@ -677,7 +684,7 @@ renderAll();route();setInterval(tick,30000);
  }
  new MutationObserver(function(list){list.forEach(function(m){var s=m.target;if(m.attributeName==='hidden'&&!s.hidden&&m.oldValue!==null)show(s)})})
   .observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
- show(document.querySelector('[data-v]:not([hidden])'));
+ show(document.querySelector('main>section:not([hidden])'));
  // fenêtre d'activité : elle monte doucement
  var sh=document.getElementById('sheet');
  if(sh)new MutationObserver(function(){if(!sh.hidden&&!off()){var c=sh.firstElementChild||sh;c.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:500,easing:EASE})}}).observe(sh,{attributes:true,attributeFilter:['hidden']});
@@ -685,7 +692,7 @@ renderAll();route();setInterval(tick,30000);
  document.addEventListener('pointerdown',function(e){if(off()||!e.target.closest)return;var b=e.target.closest('button');if(b)b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'none'}],{duration:260,easing:EASE})});
 })();
 </script>
-<link rel="stylesheet" href="/album.css">
-<script src="/album.js"></script>
+<link rel="stylesheet" href="/fenetre.css">
+<script src="/fenetre.js"></script>
 </body>
 </html>
