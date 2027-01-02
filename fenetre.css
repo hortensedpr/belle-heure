@@ -24,7 +24,7 @@ header button{background:var(--bg);color:var(--ink);border-color:transparent}hea
 .vue img{position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;opacity:0;transform:translate3d(var(--x,0),var(--y,0),0)}
 .mur-texte{position:relative;padding:0 1rem;margin-top:-20vw;display:grid;gap:1rem}
 .mot{text-align:center;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.mot.cache{opacity:0;transform:translateY(14px)}
-.mot .nom{margin:0;font-weight:700;color:var(--nom)}.mot h1{font-size:1.65rem;line-height:1.1;margin:.2rem 0 .4rem}.mot p:last-child{margin:0 auto;max-width:26rem;line-height:1.35}
+.mot .nom{margin:0;font-weight:700;color:var(--nom)}.mot h1{font-size:1.54rem;line-height:1.1;margin:.2rem 0 .4rem}.mot p:last-child{margin:0 auto;max-width:26rem;line-height:1.35}
 .actes{display:contents}
 .tourne{position:sticky;bottom:5.3rem;z-index:12;background:var(--p);color:var(--onp);min-height:3.6rem;font-size:1.15rem;width:100%}
 .gestes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gestes button{background:var(--bg)}.gestes .seul{grid-column:1/-1}
